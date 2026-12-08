@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="pitchBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#006c49"/>
+    </linearGradient>
+    <pattern id="vinylGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#10b981" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="400" fill="url(#pitchBg)"/>
+  <rect width="800" height="400" fill="url(#vinylGrid)"/>
+  <!-- Outer boundary 40x20m -->
+  <rect x="60" y="45" width="680" height="310" rx="6" fill="none" stroke="#6ffbbe" stroke-width="3" stroke-opacity="0.85"/>
+  <!-- Halfway line -->
+  <line x1="400" y1="45" x2="400" y2="355" stroke="#6ffbbe" stroke-width="2.5" stroke-opacity="0.8"/>
+  <circle cx="400" cy="200" r="55" fill="none" stroke="#6ffbbe" stroke-width="2.5" stroke-opacity="0.8"/>
+  <circle cx="400" cy="200" r="5" fill="#6ffbbe"/>
+  <!-- Penalty areas -->
+  <path d="M 60 115 A 85 85 0 0 1 60 285" fill="none" stroke="#6ffbbe" stroke-width="2.5" stroke-opacity="0.8"/>
+  <path d="M 740 115 A 85 85 0 0 0 740 285" fill="none" stroke="#6ffbbe" stroke-width="2.5" stroke-opacity="0.8"/>
+  <!-- Goals -->
+  <rect x="44" y="165" width="16" height="70" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="740" y="165" width="16" height="70" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="400" y="384" text-anchor="middle" fill="#6ffbbe" font-family="Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="2">GOR SASANA KRIDA MAHASISWA STMM • VINYL 40x20M</text>
+</svg>

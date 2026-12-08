@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary":"#ffffff","surface-variant":"#e0e3e5","surface-dim":"#d8dadc","error-container":"#ffdad6","on-surface":"#191c1e","background":"#f7f9fb","on-error-container":"#93000a","on-background":"#191c1e","primary-fixed":"#6ffbbe","inverse-primary":"#4edea3","on-primary-fixed-variant":"#005236","surface-container-lowest":"#ffffff","surface":"#f7f9fb","on-tertiary-fixed-variant":"#653e00","error":"#ba1a1a","on-tertiary":"#ffffff","tertiary-fixed-dim":"#ffb95f","inverse-surface":"#2d3133","on-secondary":"#ffffff","on-primary-fixed":"#002113","surface-tint":"#006c49","on-error":"#ffffff","on-secondary-container":"#5c647a","on-primary-container":"#00422b","surface-container":"#eceef0","primary":"#006c49","secondary-fixed":"#dae2fd","outline":"#6c7a71","inverse-on-surface":"#eff1f3","secondary":"#565e74","surface-container-low":"#f2f4f6","primary-fixed-dim":"#4edea3","surface-bright":"#f7f9fb","outline-variant":"#bbcabf","on-secondary-fixed-variant":"#3f465c","on-secondary-fixed":"#131b2e","on-tertiary-fixed":"#2a1700","surface-container-high":"#e6e8ea","primary-container":"#10b981","secondary-fixed-dim":"#bec6e0","tertiary":"#855300","tertiary-container":"#e29100","secondary-container":"#dae2fd","on-tertiary-container":"#523200","tertiary-fixed":"#ffddb8","surface-container-highest":"#e0e3e5","on-surface-variant":"#3c4a42"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"gutter-desktop":"1.5rem","space-xl":"1.5rem","space-md":"0.75rem","margin-desktop":"2rem","space-sm":"0.5rem",gutter:"1rem","space-xs":"0.25rem",margin:"1rem","space-lg":"1rem"},fontFamily:{"body-lg":["Inter"],"headline-lg":["Plus Jakarta Sans"],"metric-mono":["Inter"],"headline-sm":["Plus Jakarta Sans"],"display-hero":["Plus Jakarta Sans"],"label-caps":["Plus Jakarta Sans"],"body-md":["Inter"],"display-hero-mobile":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-md-medium":["Inter"]},fontSize:{"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.02em",fontWeight:"700"}],"metric-mono":["13px",{lineHeight:"18px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}],"display-hero":["36px",{lineHeight:"44px",letterSpacing:"-0.03em",fontWeight:"800"}],"label-caps":["11px",{lineHeight:"16px",letterSpacing:"0.06em",fontWeight:"700"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"display-hero-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"800"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-md-medium":["14px",{lineHeight:"20px",fontWeight:"500"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="p-space-lg flex items-center gap-space-md"><div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[24px]">sports_soccer</span></div><div class="flex flex-col min-w-0"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight truncate">FutsalMate</span><span class="font-label-caps text-label-caps bg-primary-fixed text-on-primary-fixed-variant px-space-xs py-0.5 rounded uppercase">STMM</span></div><span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Admin Console</span></div></div><div class="px-space-lg py-space-xs"><div class="bg-surface-container-low rounded-lg p-space-sm flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-caps text-label-caps text-on-surface uppercase">Telegram Bot Sync</span></div><span class="font-metric-mono text-metric-mono text-primary font-semibold">LIVE</span></div></div><nav class="flex flex-col gap-space-xs p-space-md mt-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg transition-all bg-primary-container text-on-primary-container font-headline-sm" data-path="ringkasan-presensi-gps" href="#"><span class="material-symbols-outlined text-[20px]">radar</span><span class="font-body-md-medium text-body-md-medium">Presensi GPS &amp; Sesi</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="penyusun-jadwal-siakad" href="#"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span class="font-body-md-medium text-body-md-medium">Penyusun Jadwal Siakad</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="rekap-ekspor-presensi" href="#"><span class="material-symbols-outlined text-[20px]">table_chart</span><span class="font-body-md-medium text-body-md-medium">Rekap &amp; Ekspor Presensi</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="verifikasi-izin-sop-rag" href="#"><span class="material-symbols-outlined text-[20px]">verified_user</span><span class="font-body-md-medium text-body-md-medium">Verifikasi Izin &amp; SOP</span></a></nav></div><div class="p-space-lg flex flex-col gap-space-md"><div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Radius GOR STMM</span><span class="font-metric-mono text-metric-mono text-primary font-bold">≤ 100 M</span></div><div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden"><div class="bg-primary-container h-full w-4/5 rounded-full"></div></div><span class="font-metric-mono text-metric-mono text-on-surface-variant text-[11px]">Haversine Metric Engine Ready</span></div><div class="flex items-center gap-space-md pt-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0"><span class="font-body-md-medium text-body-md-medium text-on-surface truncate font-semibold">Yusuf Anrula I.</span><span class="font-label-caps text-label-caps text-on-surface-variant uppercase truncate">Ketua Pengurus</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-full shadow-sm"><span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-ping"></span><span class="font-label-caps text-label-caps text-on-primary-container uppercase tracking-wide">SESI LATIHAN AKTIF • GOR STMM</span></div><div class="hidden xl:flex items-center gap-space-xs bg-surface-container-high px-space-sm py-0.5 rounded text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">school</span><span class="font-metric-mono text-metric-mono text-[12px]">Semester Ganjil 2024/2025</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><button class="h-9 px-space-md bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-body-md-medium text-body-md flex items-center gap-space-xs transition-colors shadow-sm"><span class="material-symbols-outlined text-[18px]">sync</span><span>Sinkronisasi Bot</span></button><button class="h-9 px-space-md bg-primary hover:bg-primary-container text-on-primary rounded-lg font-body-md-medium text-body-md flex items-center gap-space-xs transition-colors shadow-sm"><span class="material-symbols-outlined text-[18px]">file_download</span><span>Ekspor Cepat</span></button></div><div class="h-6 w-px bg-surface-variant mx-space-xs"></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen px-space-xl py-space-xl"><div class="flex flex-col w-full">
+<!-- Top Section: Dynamic Banner & Athletic Telemetry Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between pb-space-lg gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm mb-1">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest bg-primary-fixed/40 px-2 py-0.5 rounded">Sasana Krida MMTC • Geofence Monitoring</span>
+<span class="inline-flex items-center gap-1 font-metric-mono text-metric-mono text-on-surface-variant text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+          Live Influx via Telegram Bot
+        </span>
+</div>
+<h1 class="font-display-hero text-display-hero text-on-surface font-extrabold tracking-tight">Presensi Geofencing &amp; Telemetri GOR</h1>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="bg-surface-container-lowest px-space-md py-space-xs rounded-xl shadow-sm flex items-center gap-space-md">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Sesi Berlangsung</span>
+<span class="font-metric-mono text-metric-mono text-on-surface font-bold text-sm">#24 Antar-Kampus</span>
+</div>
+<div class="h-7 w-px bg-surface-container-high"></div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Tenggat Absen</span>
+<span class="font-metric-mono text-metric-mono text-primary font-bold text-sm">18:45 WIB</span>
+</div>
+</div>
+<button class="h-11 px-space-md bg-inverse-surface hover:bg-on-surface text-inverse-on-surface rounded-xl font-body-md-medium text-body-md flex items-center gap-space-xs shadow-sm transition-all" onclick="document.getElementById('manual-modal').classList.remove('hidden')">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Validasi Darurat</span>
+</button>
+</div>
+</div>
+<!-- 1. Executive Metric KPI Cards (4 Grid Columns) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-xl">
+<!-- Card 1: Kehadiran -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary-container/10 rounded-full blur-xl group-hover:bg-primary-container/20 transition-all pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Kehadiran Sesi</span>
+<span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<div class="mt-space-md mb-space-sm flex items-baseline gap-2">
+<span class="font-display-hero text-display-hero text-on-surface font-extrabold">16<span class="text-on-surface-variant font-normal text-headline-lg">/22</span></span>
+<span class="font-metric-mono text-metric-mono text-primary font-bold bg-primary-fixed/40 px-1.5 py-0.5 rounded text-xs">72.7%</span>
+</div>
+<div class="flex items-center justify-between text-xs text-on-surface-variant font-body-md">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>4 Disetujui Izin</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-error"></span>2 Menunggu</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 72.7%"></div>
+</div>
+</div>
+<!-- Card 2: GPS Haversine -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-secondary-container/20 rounded-full blur-xl group-hover:bg-secondary-container/30 transition-all pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Akurasi Haversine</span>
+<span class="material-symbols-outlined text-secondary text-[22px]">radar</span>
+</div>
+<div class="mt-space-md mb-space-sm flex items-baseline gap-2">
+<span class="font-display-hero text-display-hero text-on-surface font-extrabold">28.4<span class="text-on-surface-variant font-headline-sm"> m</span></span>
+<span class="font-label-caps text-label-caps text-on-primary-fixed-variant bg-primary-fixed px-1.5 py-0.5 rounded">PRESISI</span>
+</div>
+<p class="font-body-md text-on-surface-variant text-xs truncate">Offset pusat GOR Sasana Krida STMM</p>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 28.4%"></div>
+</div>
+</div>
+<!-- Card 3: Punctuality -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-tertiary-fixed/30 rounded-full blur-xl group-hover:bg-tertiary-fixed/40 transition-all pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Ketepatan Waktu</span>
+<span class="material-symbols-outlined text-tertiary text-[22px]">pace</span>
+</div>
+<div class="mt-space-md mb-space-sm flex items-baseline gap-2">
+<span class="font-display-hero text-display-hero text-on-surface font-extrabold">88.5<span class="text-headline-lg font-bold text-on-surface">%</span></span>
+<span class="font-metric-mono text-metric-mono text-tertiary font-bold bg-tertiary-fixed px-1.5 py-0.5 rounded text-xs">ON-TIME</span>
+</div>
+<p class="font-body-md text-on-surface-variant text-xs truncate">Target kick-off 18:30 WIB terpenuhi</p>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 88.5%"></div>
+</div>
+</div>
+<!-- Card 4: Bot Sync -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary-container/20 rounded-full blur-xl group-hover:bg-primary-container/30 transition-all pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Telegram Bot Sync</span>
+<div class="w-2.5 h-2.5 rounded-full bg-primary-container animate-ping"></div>
+</div>
+<div class="mt-space-md mb-space-sm flex items-center justify-between">
+<div>
+<span class="font-headline-md text-headline-md text-on-surface font-bold block">@futsal_stmm_bot</span>
+<span class="font-metric-mono text-metric-mono text-primary font-bold text-xs">Ping: 12 detik lalu</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-metric-mono text-metric-mono text-on-surface-variant text-[11px]">Webhook ID: 20491-MMTC</span>
+<span class="font-label-caps text-label-caps bg-surface-container-high px-1.5 py-0.5 rounded text-on-surface">v2.4 ACTIVE</span>
+</div>
+</div>
+</div>
+<!-- 2. Main Grid Layout (Asymmetric 65% / 35%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- LEFT / CENTER COLUMN (65% -> col-span-8) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Interactive Live Field Radar Map Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Card Toolbar -->
+<div class="p-space-lg bg-surface-container-low/60 flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[20px]">my_location</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">GOR Sasana Krida Mahasiswa MMTC</h2>
+<span class="font-label-caps text-label-caps bg-primary text-on-primary px-2 py-0.5 rounded-full">RADIUS ≤ 100M</span>
+</div>
+<p class="font-metric-mono text-metric-mono text-on-surface-variant text-xs">Koordinat Titik Tengah: -7.771249° S, 110.368021° E</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-8 px-space-md bg-surface-container-high hover:bg-surface-container-highest text-on-surface rounded-lg font-metric-mono text-metric-mono text-xs flex items-center gap-1 transition-all" id="toggle-sat-btn">
+<span class="material-symbols-outlined text-[16px]">layers</span>
+<span>Layer Geofence</span>
+</button>
+<button class="h-8 px-space-md bg-surface-container-highest hover:bg-inverse-surface hover:text-inverse-on-surface text-on-surface rounded-lg font-metric-mono text-metric-mono text-xs flex items-center gap-1 transition-all" onclick="simulateManualAbsen()">
+<span class="material-symbols-outlined text-[16px]">touch_app</span>
+<span>/absenmanual</span>
+</button>
+</div>
+</div>
+<!-- Radar Display Visual Canvas -->
+<div class="relative w-full h-80 bg-surface-container-highest overflow-hidden flex items-center justify-center">
+<!-- Background Map Mock / Real-world Geo View -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center opacity-30 mix-blend-multiply" data-alt="High-angle satellite view of an outdoor sports complex and campus gymnasium at STMM MMTC Yogyakarta with clear architectural boundaries, running tracks, and lush tropical trees under clear twilight sky in athletic deep greens and slate tones." data-location="GOR MMTC Yogyakarta" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDCimjIHbSpvy-rK-dHDzt4aMwyttlPFMEiRsgj_r5o5TwV27FHaR_W9BANSDPuY0eAYSFqjLryBpRvEf2g9pH3D5cxDMGLoH4D_wyGHgmoknsLBZk4bGqK6_NvnsjD7Aq_-l9JgCboNYqH33GOqbuC2wNp3xCcdy-c1gCzK5k6mYs-QpjDrwjw24KPcc2n9IVFNI_dRP8flAxOpCkNhZAR5c-NHQh80auYj-Aodk5z')"></div>
+<!-- Tactical HUD Grid Lines -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialgradient cx="50%" cy="50%" id="radarPulse" r="50%">
+<stop offset="0%" stop-color="#10b981" stop-opacity="0.35"></stop>
+<stop offset="65%" stop-color="#10b981" stop-opacity="0.1"></stop>
+<stop offset="100%" stop-color="#10b981" stop-opacity="0"></stop>
+</radialgradient>
+</defs>
+<!-- Distance Concentric Rings -->
+<circle cx="50%" cy="50%" fill="none" opacity="0.4" r="40" stroke="#006c49" stroke-dasharray="4 4" stroke-width="1"></circle>
+<circle cx="50%" cy="50%" fill="none" opacity="0.6" r="85" stroke="#006c49" stroke-width="1.2"></circle>
+<circle cx="50%" cy="50%" fill="url(#radarPulse)" r="130" stroke="#10b981" stroke-width="1.5"></circle>
+<!-- Axes Crosshairs -->
+<line stroke="#006c49" stroke-opacity="0.25" stroke-width="1" x1="50%" x2="50%" y1="0%" y2="100%"></line>
+<line stroke="#006c49" stroke-opacity="0.25" stroke-width="1" x1="0%" x2="100%" y1="50%" y2="50%"></line>
+</svg>
+<!-- Radar Sweep Rotating Beam Animation -->
+<div class="absolute w-[260px] h-[260px] rounded-full pointer-events-none animate-spin" style="animation-duration: 6s; background: conic-gradient(from 0deg, rgba(16, 185, 129, 0.4) 0deg, rgba(16, 185, 129, 0) 65deg);"></div>
+<!-- STMM Center Flag Pin -->
+<div class="absolute z-20 flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg ring-4 ring-primary/20">
+<span class="material-symbols-outlined text-[18px]">sports_soccer</span>
+</div>
+<div class="mt-1 bg-inverse-surface/90 text-inverse-on-surface px-2 py-0.5 rounded font-label-caps text-label-caps shadow-sm">
+              GOR STMM (0.0 m)
+            </div>
+</div>
+<!-- Dynamic Blips: Mahasiswa in Pitch Field -->
+<!-- Blip 1: Yusuf (In-zone) -->
+<div class="absolute top-[42%] left-[45%] z-20 group cursor-pointer">
+<span class="relative flex h-4 w-4">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-4 w-4 bg-primary text-[8px] text-white font-bold items-center justify-center">1</span>
+</span>
+<div class="hidden group-hover:flex absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs whitespace-nowrap shadow-lg z-30">
+              Yusuf Anrula (14m)
+            </div>
+</div>
+<!-- Blip 2: Dimas (In-zone) -->
+<div class="absolute top-[36%] left-[58%] z-20 group cursor-pointer">
+<div class="w-3.5 h-3.5 rounded-full bg-primary-container ring-2 ring-white"></div>
+<div class="hidden group-hover:flex absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs whitespace-nowrap shadow-lg z-30">
+              Dimas Anggoro (32m)
+            </div>
+</div>
+<!-- Blip 3: Bayu (In-zone) -->
+<div class="absolute bottom-[35%] left-[53%] z-20 group cursor-pointer">
+<div class="w-3.5 h-3.5 rounded-full bg-primary-container ring-2 ring-white"></div>
+<div class="hidden group-hover:flex absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs whitespace-nowrap shadow-lg z-30">
+              Bayu Wicaksono (41m)
+            </div>
+</div>
+<!-- Blip 4: Fadhil (Edge/Late) -->
+<div class="absolute top-[28%] left-[34%] z-20 group cursor-pointer">
+<div class="w-3.5 h-3.5 rounded-full bg-tertiary-container ring-2 ring-white animate-bounce"></div>
+<div class="hidden group-hover:flex absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs whitespace-nowrap shadow-lg z-30">
+              Fadhil Rizqi (78m - Telat)
+            </div>
+</div>
+<!-- Blip 5: Farhan (Out of bounds) -->
+<div class="absolute bottom-[16%] right-[15%] z-20 group cursor-pointer">
+<div class="w-3.5 h-3.5 rounded-full bg-error ring-2 ring-white"></div>
+<div class="hidden group-hover:flex absolute -top-8 left-1/2 -translate-x-1/2 bg-error text-on-error px-2 py-1 rounded text-xs whitespace-nowrap shadow-lg z-30">
+              Rian Pratama (142m - Parkiran TV)
+            </div>
+</div>
+<!-- On-pitch HUD Badge Overlay Bottom Left -->
+<div class="absolute bottom-3 left-3 z-20 bg-surface/90 backdrop-blur-md px-3 py-1.5 rounded-lg shadow-sm flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="font-metric-mono text-metric-mono text-on-surface text-[11px]">Radius Valid (≤100m): <strong>15 Atlet</strong></span>
+</div>
+<span class="text-surface-variant font-bold">|</span>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+<span class="font-metric-mono text-metric-mono text-on-surface text-[11px]">Diluar Geofence: <strong>1 Atlet</strong></span>
+</div>
+</div>
+</div>
+<!-- Metric Engine Haversine Formula Bar -->
+<div class="p-space-md bg-surface-container flex items-center justify-between text-xs">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">calculate</span>
+<span class="font-metric-mono text-metric-mono font-medium">Formula: d = 2R · asin(√(sin²(Δφ/2) + cos φ1 · cos φ2 · sin²(Δλ/2)))</span>
+</div>
+<span class="font-metric-mono text-metric-mono text-primary font-bold">GOR Tolerance Cap: 100.0m</span>
+</div>
+</div>
+<!-- Live Presence Stream / Attendance Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Table Header & Filter Chips -->
+<div class="p-space-lg flex flex-col sm:flex-row sm:items-center justify-between gap-space-md bg-surface-container-low/40">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Aliran Presensi Masuk (Live Check-ins)</h2>
+<p class="font-body-md text-on-surface-variant text-xs mt-0.5">Pembaruan real-time dari integrasi Telegram Webhook GPS</p>
+</div>
+<!-- Filter Prodi Chips -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+<button class="px-3 py-1 bg-on-surface text-surface rounded-full font-label-caps text-label-caps transition-all">SEMUA (22)</button>
+<button class="px-3 py-1 bg-surface-container hover:bg-surface-container-high text-on-surface-variant rounded-full font-label-caps text-label-caps transition-all">ANIMASI</button>
+<button class="px-3 py-1 bg-surface-container hover:bg-surface-container-high text-on-surface-variant rounded-full font-label-caps text-label-caps transition-all">MANAJEMEN INFO</button>
+<button class="px-3 py-1 bg-surface-container hover:bg-surface-container-high text-on-surface-variant rounded-full font-label-caps text-label-caps transition-all">PENYIARAN</button>
+</div>
+</div>
+<!-- Table View -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">
+<th class="py-space-sm px-space-lg">Mahasiswa &amp; NIM</th>
+<th class="py-space-sm px-space-md">Prodi</th>
+<th class="py-space-sm px-space-md">Status Presensi</th>
+<th class="py-space-sm px-space-md">Jarak GPS GOR</th>
+<th class="py-space-sm px-space-md">Waktu Masuk</th>
+<th class="py-space-sm px-space-lg text-right">Tindakan</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-sm font-body-md">
+<!-- Row 1: Yusuf -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-inverse-surface text-inverse-on-surface font-headline-sm font-bold flex items-center justify-center text-xs shadow-sm">
+                      YA
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md-medium text-body-md-medium text-on-surface font-semibold truncate">Yusuf Anrula I.</span>
+<span class="font-metric-mono text-metric-mono text-on-surface-variant text-[11px]">NIM. 210214088</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-label-caps text-label-caps bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded">Penyiaran</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                    Hadir On-Time
+                  </span>
+</td>
+<td class="py-space-md px-space-md font-metric-mono text-metric-mono font-semibold text-primary">
+                  14.2 m
+                </td>
+<td class="py-space-md px-space-md font-metric-mono text-metric-mono text-on-surface">
+                  18:18:04 WIB
+                </td>
+<td class="py-space-md px-space-lg text-right">
+<button class="h-8 px-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-metric-mono text-metric-mono text-xs inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">pin_drop</span>
+<span>Detail</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Dimas -->
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-surface-container-lowest">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-primary text-on-primary font-headline-sm font-bold flex items-center justify-center text-xs shadow-sm">
+                      DA
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md-medium text-body-md-medium text-on-surface font-semibold truncate">Dimas Anggoro Prasetyo</span>
+<span class="font-metric-mono text-metric-mono text-on-surface-variant text-[11px]">NIM. 220215102</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-label-caps text-label-caps bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded">Animasi</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                    Hadir On-Time
+                  </span>
+</td>
+<td class="py-space-md px-space-md font-metric-mono text-metric-mono font-semibold text-primary">
+                  32.1 m
+                </td>
+<td class="py-space-md px-space-md font-metric-mono text-metric-mono text-on-surface">
+                  18:22:19 WIB
+                </td>
+<td class="py-space-md px-space-lg text-right">
+<button class="h-8 px-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-metric-mono text-metric-mono text-xs inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">pin_drop</span>
+<span>Detail</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Fadhil (Late) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-tertiary text-on-tertiary font-headline-sm font-bold flex items-center justify-center text-xs shadow-sm">
+                      FR
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md-medium text-body-md-medium text-on-surface font-semibold truncate">Fadhil Rizqi Hidayat</span>
+<span class="font-metric-mono text-metric-mono text-on-surface-variant text-[11px]">NIM. 230217019</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-label-caps text-label-caps bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded">Manajemen Info</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+                    Terlambat (+8m)
+                  </span>
+</td>
+<td class="py-space-md px-space-md font-metric-mono text-metric-mono font-semibold text-tertiary">
+                  78.5 m
+                </td>
+<td class="py-space-md px-space-md font-metric-mono text-metric-mono text-on-surface">
+                  18:38:52 WIB
+                </td>
+<td class="py-space-md px-space-lg text-right">
+<button class="h-8 px-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-metric-mono text-metric-mono text-xs inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">pin_drop</span>
+<span>Detail</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Alif (Izin Resmi) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed text-on-secondary-fixed font-headline-sm font-bold flex items-center justify-center text-xs shadow-sm">
+                      AF
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md-medium text-body-md-medium text-on-surface font-semibold truncate">Alif Faturrohman</span>
+<span class="font-metric-mono text-metric-mono text-on-surface-variant text-[11px]">NIM. 210214055</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-label-caps text-label-caps bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded">Penyiaran</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-800">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                    Izin Disetujui
+                  </span>
+</td>
+<td class="py-space-md px-space-md font-metric-mono text-metric-mono text-on-surface-variant">
+                  - (Studio TV)
+                </td>
+<td class="py-space-md px-space-md font-metric-mono text-metric-mono text-on-surface-variant">
+                  17:40 WIB (Doc)
+                </td>
+<td class="py-space-md px-space-lg text-right">
+<button class="h-8 px-2.5 bg-secondary/10 hover:bg-secondary/20 text-secondary rounded-lg font-metric-mono text-metric-mono text-xs inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span>SOP Bukti</span>
+</button>
+</td>
+</tr>
+<!-- Row 5: Rian (Warning / Outside Radius) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-error-container/20">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-error text-on-error font-headline-sm font-bold flex items-center justify-center text-xs shadow-sm">
+                      RP
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md-medium text-body-md-medium text-on-surface font-semibold truncate">Rian Pratama</span>
+<span class="font-metric-mono text-metric-mono text-on-surface-variant text-[11px]">NIM. 230217088</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-label-caps text-label-caps bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded">Animasi</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-800">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+                    Diluar GOR (&gt;100m)
+                  </span>
+</td>
+<td class="py-space-md px-space-md font-metric-mono text-metric-mono font-bold text-error">
+                  142.8 m
+                </td>
+<td class="py-space-md px-space-md font-metric-mono text-metric-mono text-on-surface">
+                  18:41:10 WIB
+                </td>
+<td class="py-space-md px-space-lg text-right">
+<button class="h-8 px-2.5 bg-error text-on-error hover:bg-on-error-container rounded-lg font-metric-mono text-metric-mono text-xs inline-flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+<span>Tinjau</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-space-md bg-surface-container-low flex items-center justify-between">
+<span class="font-metric-mono text-metric-mono text-on-surface-variant text-xs">Menampilkan 5 dari 22 mahasiswa teregistrasi UKM</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 bg-surface-container-highest text-on-surface rounded font-metric-mono text-metric-mono text-xs">Prev</button>
+<button class="px-3 py-1 bg-surface-container-highest text-on-surface rounded font-metric-mono text-metric-mono text-xs">Next</button>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN (35% -> col-span-4) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Active Training Session Card & Pitch Status -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col relative overflow-hidden">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-caps text-label-caps bg-primary text-on-primary px-2.5 py-1 rounded-full uppercase tracking-wider">Latihan Intensif</span>
+<div class="flex items-center gap-1 font-metric-mono text-metric-mono text-primary font-bold text-xs bg-primary-fixed/40 px-2 py-0.5 rounded">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+            IN PROGRESS
+          </div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-extrabold leading-snug">
+          Latihan Rutin #24 - Persiapan Antar-Kampus DIY
+        </h3>
+<div class="my-space-md p-space-md bg-surface-container-low rounded-xl flex items-center gap-space-md">
+<div class="w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[24px]">sports</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase block">Pelatih Kepala</span>
+<span class="font-body-md-medium text-body-md-medium text-on-surface font-bold">Coach Joko Susilo</span>
+<span class="font-metric-mono text-metric-mono text-on-surface-variant text-[11px] block">Lisensi Level 1 Nasional Futsal</span>
+</div>
+</div>
+<!-- Session Countdown Big Metric -->
+<div class="bg-surface-container p-space-md rounded-xl flex items-center justify-between">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Sisa Waktu Sesi</span>
+<div class="font-display-hero text-display-hero text-on-surface font-black tracking-tight" id="session-countdown">24:14</div>
+</div>
+<div class="text-right">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Jadwal Selesai</span>
+<span class="font-metric-mono text-metric-mono font-bold text-on-surface block text-sm">19:30 WIB</span>
+<span class="font-metric-mono text-metric-mono text-primary font-medium text-xs">Pembersihan Lapangan</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-md flex flex-col gap-2">
+<div class="flex items-center justify-between text-xs">
+<span class="font-metric-mono text-metric-mono text-on-surface-variant">Kapasitas Skuad Inti</span>
+<span class="font-metric-mono text-metric-mono font-bold text-on-surface">14/16 Hadir (87%)</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 87.5%"></div>
+</div>
+</div>
+</div>
+<!-- Telegram Bot Command Terminal / Dispatch Shortcuts -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">terminal</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Bot Command Dispatch</h3>
+</div>
+<span class="font-label-caps text-label-caps text-on-primary-fixed-variant bg-primary-fixed px-2 py-0.5 rounded">TELEGRAM API</span>
+</div>
+<p class="font-body-md text-on-surface-variant text-xs mb-space-md">
+          Kirim instruksi instan ke grup @futsal_stmm_official dan broadcast GPS token.
+        </p>
+<div class="flex flex-col gap-2">
+<!-- Command 1: Reminder -->
+<button class="w-full h-11 px-space-md bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-metric-mono text-metric-mono text-xs flex items-center justify-between transition-all group" onclick="triggerBotCmd('/checkin_reminder')">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">notifications_active</span>
+<span class="font-bold">/checkin reminder</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant group-hover:text-on-surface uppercase">Kirim Pengingat</span>
+</button>
+<!-- Command 2: Manual Location Token -->
+<button class="w-full h-11 px-space-md bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-metric-mono text-metric-mono text-xs flex items-center justify-between transition-all group" onclick="triggerBotCmd('/request_gps_ping')">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">share_location</span>
+<span class="font-bold">/request_gps</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant group-hover:text-on-surface uppercase">Minta Live Loc</span>
+</button>
+<!-- Command 3: Broadcast Announcement -->
+<button class="w-full h-11 px-space-md bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-metric-mono text-metric-mono text-xs flex items-center justify-between transition-all group" onclick="triggerBotCmd('/broadcast')">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">campaign</span>
+<span class="font-bold">/broadcast_announcement</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant group-hover:text-on-surface uppercase">Pengumuman</span>
+</button>
+<!-- Command 4: Close Session -->
+<button class="w-full h-11 px-space-md bg-error-container/30 hover:bg-error-container text-on-error-container rounded-lg font-metric-mono text-metric-mono text-xs flex items-center justify-between transition-all group mt-1" onclick="triggerBotCmd('/close_session')">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">lock_clock</span>
+<span class="font-bold">/close_session</span>
+</div>
+<span class="font-label-caps text-label-caps uppercase">Kunci Presensi</span>
+</button>
+</div>
+<div class="mt-space-md p-space-sm bg-inverse-surface text-inverse-on-surface rounded-lg font-metric-mono text-metric-mono text-[11px] flex items-center gap-2" id="bot-status-output">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<span>Terminal status: Siap menerima eksekusi pengurus.</span>
+</div>
+</div>
+<!-- Recent Permission Verification Card (SOP STMM) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">assignment_turned_in</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Verifikasi Dispensasi / Izin</h3>
+</div>
+<span class="font-metric-mono text-metric-mono text-secondary font-bold text-xs">4 Terdata</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Item 1 -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-body-md-medium text-body-md-medium text-on-surface font-semibold">Alif Faturrohman</span>
+<span class="font-label-caps text-label-caps bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">TERVERIFIKASI</span>
+</div>
+<p class="font-body-md text-on-surface-variant text-xs">
+              Alasan: Praktikum Produksi Acara TV di Studio 1 STMM (17:00 - 20:30 WIB).
+            </p>
+<div class="flex items-center justify-between pt-1 font-metric-mono text-metric-mono text-[11px] text-on-surface-variant">
+<span>Lampiran: Surat_Lab_Siaran.pdf</span>
+<span class="text-primary font-bold cursor-pointer hover:underline">Periksa Berkas</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-body-md-medium text-body-md-medium text-on-surface font-semibold">Bagus Setiawan</span>
+<span class="font-label-caps text-label-caps bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">TERVERIFIKASI</span>
+</div>
+<p class="font-body-md text-on-surface-variant text-xs">
+              Alasan: Cedera Ankle Pasca Sparing UGM, masa pemulihan fisioterapi.
+            </p>
+<div class="flex items-center justify-between pt-1 font-metric-mono text-metric-mono text-[11px] text-on-surface-variant">
+<span>Lampiran: Ket_Medis_Klinik.jpg</span>
+<span class="text-primary font-bold cursor-pointer hover:underline">Periksa Berkas</span>
+</div>
+</div>
+</div>
+<button class="mt-space-md w-full h-9 bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-body-md-medium text-body-md text-xs flex items-center justify-center gap-1 transition-colors">
+<span>Lihat Semua Permohonan Izin</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Modal Manual Override (Absolute / Client Script Friendly) -->
+<div class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-space-md" id="manual-modal">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl w-full max-w-md p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">verified</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Input Absen Manual Darurat</h3>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="document.getElementById('manual-modal').classList.add('hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<p class="font-body-md text-on-surface-variant text-xs">
+        Gunakan fitur ini jika mahasiswa mengalami blank spot sinyal GPS di area tribun GOR STMM.
+      </p>
+<div class="flex flex-col gap-3">
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase block mb-1">Pilih Mahasiswa</label>
+<select class="w-full h-11 px-3 bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">
+<option>Rian Pratama - NIM 230217088 (Animasi)</option>
+<option>Ihsan Kamil - NIM 220215099 (Penyiaran)</option>
+<option>Zaki Mubarak - NIM 210214012 (Manajemen)</option>
+</select>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase block mb-1">Status Kehadiran</label>
+<select class="w-full h-11 px-3 bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">
+<option>Hadir Terverifikasi di Lapangan</option>
+<option>Terlambat Masuk Lapangan</option>
+</select>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase block mb-1">Catatan Saksi / Alasan GPS Hilang</label>
+<input class="w-full h-11 px-3 bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Contoh: Terlihat di bench oleh Coach Joko" type="text"/>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-space-sm">
+<button class="h-10 px-4 bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-body-md-medium text-xs" onclick="document.getElementById('manual-modal').classList.add('hidden')">
+          Batal
+        </button>
+<button class="h-10 px-4 bg-primary hover:bg-primary-container text-on-primary rounded-lg font-body-md-medium text-xs shadow-sm" onclick="confirmManualOverride()">
+          Simpan &amp; Verifikasi
+        </button>
+</div>
+</div>
+</div>
+<script>
+    // Micro-interactions and interactive behavior
+    function triggerBotCmd(cmd) {
+      const output = document.getElementById('bot-status-output');
+      output.innerHTML = `<span class="w-2 h-2 rounded-full bg-tertiary-container animate-spin"></span><span>Mengirim ` + cmd + ` ke Telegram Bot API...</span>`;
+      setTimeout(() => {
+        output.innerHTML = `<span class="w-2 h-2 rounded-full bg-primary-container"></span><span>Sukses! Command ` + cmd + ` tersinkronisasi ke 22 anggota tim.</span>`;
+      }, 700);
+    }
+
+    function simulateManualAbsen() {
+      document.getElementById('manual-modal').classList.remove('hidden');
+    }
+
+    function confirmManualOverride() {
+      document.getElementById('manual-modal').classList.add('hidden');
+      const output = document.getElementById('bot-status-output');
+      output.innerHTML = `<span class="w-2 h-2 rounded-full bg-primary-container"></span><span>Override manual tersimpan. Log audit NIM dicatat.</span>`;
+    }
+
+    // Dynamic timer countdown simulation
+    let secondsLeft = 24 * 60 + 14;
+    setInterval(() => {
+      if (secondsLeft > 0) {
+        secondsLeft--;
+        const mins = Math.floor(secondsLeft / 60);
+        const secs = secondsLeft % 60;
+        const formatted = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+        const timerElem = document.getElementById('session-countdown');
+        if (timerElem) timerElem.textContent = formatted;
+      }
+    }, 1000);
+  </script>
+</div></main></div></body></html>

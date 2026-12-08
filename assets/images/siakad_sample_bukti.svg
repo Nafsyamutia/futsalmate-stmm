@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420">
+  <rect width="720" height="420" fill="#f7f9fb"/>
+  <rect x="0" y="0" width="720" height="64" fill="#006c49"/>
+  <text x="28" y="39" fill="#ffffff" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="700">SIAKAD STMM "MMTC" YOGYAKARTA — BUKTI JADWAL KULIAH</text>
+  <rect x="28" y="88" width="664" height="300" rx="10" fill="#ffffff" stroke="#e0e3e5" stroke-width="1.5"/>
+  <text x="50" y="122" fill="#191c1e" font-family="Inter, sans-serif" font-size="14" font-weight="700">Kartu Rencana Studi &amp; Jadwal Pengganti Mahasiswa</text>
+  <text x="50" y="146" fill="#3c4a42" font-family="Inter, sans-serif" font-size="12">Semester Ganjil 2024/2025 • Terverifikasi Akademik STMM</text>
+  <rect x="50" y="170" width="620" height="42" rx="6" fill="#eceef0"/>
+  <text x="66" y="196" fill="#191c1e" font-family="Inter, sans-serif" font-size="12" font-weight="700">MATA KULIAH</text>
+  <text x="330" y="196" fill="#191c1e" font-family="Inter, sans-serif" font-size="12" font-weight="700">HARI &amp; JAM</text>
+  <text x="510" y="196" fill="#191c1e" font-family="Inter, sans-serif" font-size="12" font-weight="700">RUANG</text>
+  <rect x="50" y="220" width="620" height="58" rx="6" fill="#ffdad6" fill-opacity="0.55" stroke="#ba1a1a" stroke-width="1.2"/>
+  <text x="66" y="246" fill="#191c1e" font-family="Inter, sans-serif" font-size="13" font-weight="700">Manajemen Produksi Siaran (3 SKS)</text>
+  <text x="66" y="264" fill="#93000a" font-family="Inter, sans-serif" font-size="11" font-weight="600">Kuliah Pengganti Evaluasi Pra-UTS (Wajib Hadir)</text>
+  <text x="330" y="253" fill="#93000a" font-family="Inter, sans-serif" font-size="12" font-weight="700">Rabu, 18:30 – 20:30 WIB</text>
+  <text x="510" y="253" fill="#191c1e" font-family="Inter, sans-serif" font-size="12" font-weight="600">Lab Multimedia 3</text>
+  <rect x="50" y="302" width="230" height="56" rx="8" fill="#d1fae5"/>
+  <text x="68" y="328" fill="#00422b" font-family="Inter, sans-serif" font-size="12" font-weight="700">VALIDASI PORTAL SIAKAD</text>
+  <text x="68" y="346" fill="#006c49" font-family="Inter, sans-serif" font-size="11">Stem Akademik Digital Aktif</text>
+</svg>

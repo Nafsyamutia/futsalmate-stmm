@@ -1,0 +1,482 @@
+/* Athletic Pitch Precision Custom Utilities */
+@layer base {
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    overscroll-behavior: none;
+  }
+}
+
+/* Tabular figures untuk metrik angka, jarak GPS, dan timestamp */
+.font-metric-mono,
+.tabular-nums {
+  font-feature-settings: "tnum" 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Print optimization untuk Berita Acara PDF */
+@media print {
+
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+}
+
+/* === Royal Navy & Gold Luxury Sport-Tech Theme === */
+body,
+main,
+main.bg-surface {
+  background-color: #07101f !important;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.28) 0px, transparent 55%),
+    radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.08) 0px, transparent 45%) !important;
+  color: #f8fafc !important;
+}
+
+/* Header Atas */
+header {
+  background-color: rgba(9, 20, 38, 0.9) !important;
+  backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Kotak Pilih Sesi di Dalam Hero Banner */
+main form[action="index.php"] {
+  background: rgba(7, 16, 31, 0.72) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+main form[action="index.php"] span {
+  color: #93c5fd !important;
+}
+
+main form[action="index.php"] select {
+  color: #ffffff !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+main form[action="index.php"] select option {
+  background-color: #091426;
+  color: #ffffff;
+}
+
+/* Kartu Statistik & Kontainer Utama: Navy Gelap Elegan dengan Border Tipis */
+main .bg-surface-container-low,
+main .bg-surface-container-lowest,
+main .bg-surface-container,
+main .bg-surface-container-high {
+  background: linear-gradient(180deg, #0f213d 0%, #0a172b 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 12px 28px -6px rgba(2, 6, 23, 0.65) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+main .bg-surface-container-low:hover,
+main .bg-surface-container-lowest:hover {
+  transform: translateY(-2px);
+  border-color: rgba(251, 191, 36, 0.4) !important;
+}
+
+/* Aksen Garis Atas Kontras (Biru Elektrik, Cyan, Emas, Zamrud) */
+main .grid>div:nth-child(1) {
+  border-top: 3px solid #3b82f6 !important;
+}
+
+main .grid>div:nth-child(2) {
+  border-top: 3px solid #06b6d4 !important;
+}
+
+main .grid>div:nth-child(3) {
+  border-top: 3px solid #f59e0b !important;
+}
+
+main .grid>div:nth-child(4) {
+  border-top: 3px solid #10b981 !important;
+}
+
+/* Wadah Ikon Berwarna di Pojok Kanan Atas Tiap Kartu */
+main .grid>div .material-symbols-outlined {
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8 !important;
+}
+
+main .grid>div:nth-child(3) .material-symbols-outlined {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24 !important;
+}
+
+main .grid>div:nth-child(4) .material-symbols-outlined {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399 !important;
+}
+
+/* Teks Utama & Sekunder */
+main .text-on-surface,
+main h1,
+main h2,
+main h3 {
+  color: #ffffff !important;
+}
+
+main .text-on-surface-variant {
+  color: #94a3b8 !important;
+}
+
+/* Perbaiki Area Header Peta (AYWS Futsal...) agar Punya Latar Gelap Solid & Tidak Menabrak Peta */
+main [class*="backdrop-blur"],
+main [class*="bg-white/"],
+main .bg-white {
+  background-color: rgba(9, 20, 38, 0.92) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+/* Ubah Peta Leaflet Menjadi Dark Mode Elegan */
+.leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(190deg) brightness(88%) contrast(95%) !important;
+}
+
+.leaflet-container {
+  background: #07101f !important;
+}
+
+/* Tombol Check-in GPS & Ekspor Cepat dengan Aksen Biru Menyala */
+main a[class*="bg-primary"],
+main button[class*="bg-primary"],
+header a[class*="bg-primary"] {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(147, 197, 253, 0.35) !important;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4) !important;
+}
+
+main a[class*="bg-primary"] .material-symbols-outlined,
+main button[class*="bg-primary"] .material-symbols-outlined {
+  background: transparent !important;
+  padding: 0 !important;
+  color: #ffffff !important;
+}
+
+/* Perbaiki kotak label AYWS Futsal di atas peta agar gelap solid & terbaca */
+main [class*="rounded-2xl"]>div:first-child {
+  background-color: #0b192c !important;
+}
+
+/* Rapikan lencana 52.9% & PRESISI agar teksnya terang menyala */
+main .bg-primary-fixed {
+  background-color: rgba(56, 189, 248, 0.2) !important;
+  color: #38bdf8 !important;
+}
+
+/* Samakan tombol Sinkronisasi Bot di header agar senada gelap */
+header button[type="submit"] {
+  background-color: #112240 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* === Perbaikan 3 Detail: Jarak Banner, Lencana 52.9%, & Dark Navy Map === */
+
+/* 1. Beri jarak aman di bawah header agar banner tidak menabrak pembatas atas */
+main {
+  padding-top: 5.5rem !important;
+}
+
+/* 2. Tonjolkan lencana 52.9% & PRESISI agar menyala kontras */
+main span[class*="bg-primary-fixed"],
+main span[class*="text-on-primary-fixed"],
+main .grid>div:nth-child(1) span.rounded,
+main .grid>div:nth-child(1) span.rounded-md,
+main .grid>div:nth-child(1) span.rounded-full {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border: 1px solid #60a5fa !important;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45) !important;
+}
+
+/* 3. Gelapkan Peta (baik Leaflet maupun Google Maps iframe) agar menyatu dengan Navy */
+main iframe,
+.leaflet-tile-pane {
+  filter: invert(92%) hue-rotate(185deg) brightness(86%) contrast(105%) saturate(85%) !important;
+}
+
+/* 4. Beri kotak gelap solid di belakang tulisan AYWS Futsal & Sports Center agar tidak tenggelam di peta */
+main [class*="absolute"]>div:has(h3),
+main [class*="relative"]>div[class*="z-10"]:not(.flex-col) {
+  background: rgba(9, 20, 38, 0.92) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(56, 189, 248, 0.25) !important;
+  border-radius: 0.85rem !important;
+  padding: 0.75rem 1rem !important;
+}
+
+/* === Tonjolkan Kapsul Sesi #24 di Header Atas dengan Glow & Shadow === */
+header .rounded-full.bg-\[\#0b192c\] {
+  background: linear-gradient(135deg, #132c52 0%, #0b192c 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.45) !important;
+  box-shadow:
+    0 4px 16px rgba(2, 6, 23, 0.75),
+    0 0 14px rgba(56, 189, 248, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+header .rounded-full.bg-\[\#0b192c\] span {
+  color: #f0f9ff !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65) !important;
+}
+
+/* === 1. Tonjolkan Hero Banner Utama === */
+main .from-\[\#0b192c\] {
+  background: linear-gradient(125deg, #09182e 0%, #153e75 55%, #2563eb 100%) !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.55) !important;
+  box-shadow:
+    0 18px 40px -8px rgba(2, 6, 23, 0.85),
+    0 0 28px rgba(37, 99, 235, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Efek kilau halus di sudut kanan atas banner */
+main .from-\[\#0b192c\]::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* === 2. Hilangkan Warna Abu-Abu pada Bagian Peta & Ubah ke Deep Navy === */
+main [class*="bg-slate-"],
+main [class*="bg-gray-"],
+main [class*="bg-neutral-"],
+main [class*="bg-zinc-"],
+main [class*="bg-stone-"] {
+  background-color: #0b1b33 !important;
+  border-color: rgba(56, 189, 248, 0.25) !important;
+  color: #f1f5f9 !important;
+}
+
+/* Ubah warna peta dari abu-abu menjadi biru navy pekat */
+main iframe,
+.leaflet-tile-pane {
+  filter: invert(94%) hue-rotate(195deg) brightness(82%) contrast(115%) saturate(165%) !important;
+}
+
+.leaflet-container {
+  background-color: #071326 !important;
+}
+
+/* Kotak tombol Layer Geofence & /absenmanual di pojok peta */
+main [class*="rounded-2xl"] button,
+main [class*="rounded-2xl"] a:not([class*="bg-primary"]) {
+  background-color: #0f2544 !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  color: #e0f2fe !important;
+}
+
+/* === Rapikan Bagian Aliran Presensi Masuk & Tabel Mahasiswa === */
+main table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+}
+
+main table thead th {
+  background-color: #0b1a30 !important;
+  color: #94a3b8 !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  padding: 0.75rem 0.9rem !important;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2) !important;
+  white-space: nowrap !important;
+}
+
+main table tbody td {
+  padding: 0.8rem 0.9rem !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  vertical-align: middle !important;
+}
+
+main table tbody tr:hover {
+  background-color: rgba(56, 189, 248, 0.06) !important;
+}
+
+/* Rapikan pembungkus tabel agar tidak menjepit kolom di layar sempit */
+main div:has(> table) {
+  overflow-x: auto !important;
+  border-radius: 0.75rem !important;
+}
+
+/* Rapikan kapsul filter prodi agar tidak terlalu ramai */
+main button[class*="rounded-full"] {
+  transition: all 0.15s ease !important;
+}
+
+/* === Perjelas Header & Kotakan "Aliran Presensi Masuk" === */
+main [class*="border-b"]:has(h2),
+main div:has(> h2):not(:has(iframe)),
+main div:has(> p):has(h2) {
+  background-color: #0c1e38 !important;
+  border-color: rgba(56, 189, 248, 0.28) !important;
+}
+
+main h2,
+main p[class*="text-on-surface-variant"] {
+  color: #f8fafc !important;
+  opacity: 1 !important;
+}
+
+main p[class*="text-on-surface-variant"] {
+  color: #cbd5e1 !important;
+}
+
+main section:has(table),
+main div:has(> div > table),
+main div:has(> table):not(:has(iframe)) {
+  border: 1.5px solid rgba(56, 189, 248, 0.35) !important;
+  box-shadow:
+    0 14px 32px -8px rgba(2, 6, 23, 0.85),
+    0 0 18px rgba(56, 189, 248, 0.14) !important;
+}
+
+/* === Warna Tegas Status Presensi & Teks "3 Terbaru" === */
+main table tbody td span.status-hadir {
+  background-color: #064e3b !important;
+  color: #6ee7b7 !important;
+  border: 1px solid #34d399 !important;
+}
+
+main table tbody td span.status-menunggu {
+  background-color: #451a03 !important;
+  color: #fcd34d !important;
+  border: 1px solid #fbbf24 !important;
+}
+
+main table tbody td span.status-telat {
+  background-color: #431407 !important;
+  color: #fdba74 !important;
+  border: 1px solid #fb923c !important;
+}
+
+main table tbody td span.status-izin {
+  background-color: #1e1b4b !important;
+  color: #c7d2fe !important;
+  border: 1px solid #818cf8 !important;
+}
+
+main table tbody td span.status-terdaftar {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #94a3b8 !important;
+}
+
+main table tbody td span.status-bahaya {
+  background-color: #4c0519 !important;
+  color: #fda4af !important;
+  border: 1px solid #fb7185 !important;
+}
+
+main span.text-secondary {
+  color: #7dd3fc !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+
+main table tbody tr td span.status-hadir {
+  background-color: #059669 !important;
+  color: #ecfdf5 !important;
+  border: 1px solid #34d399 !important;
+}
+
+main table tbody tr td span.status-menunggu {
+  background-color: #d97706 !important;
+  color: #fffbeb !important;
+  border: 1px solid #fbbf24 !important;
+}
+
+main table tbody tr td span.status-telat {
+  background-color: #ea580c !important;
+  color: #fff7ed !important;
+  border: 1px solid #fb923c !important;
+}
+
+main table tbody tr td span.status-izin {
+  background-color: #4f46e5 !important;
+  color: #eef2ff !important;
+  border: 1px solid #818cf8 !important;
+}
+
+main table tbody tr td span.status-terdaftar {
+  background-color: #475569 !important;
+  color: #f8fafc !important;
+  border: 1px solid #94a3b8 !important;
+}
+
+main table tbody tr td span.status-bahaya {
+  background-color: #e11d48 !important;
+  color: #fff1f2 !important;
+  border: 1px solid #fb7185 !important;
+}
+
+main div.bg-white,
+main div[class*="bg-slate-"],
+main div[class*="bg-gray-"] {
+  background-color: #0d2240 !important;
+  color: #ffffff !important;
+  border-color: rgba(56, 189, 248, 0.25) !important;
+}
+
+/* === Samakan Kotak Header Daftar dengan Tema Navy Gelap (Pola Seperti Peta) === */
+main div:has(> h2):not(:has(iframe)),
+main div:has(> h3):not(:has(iframe)),
+main div[class*="border-b"]:has(h2),
+main div[class*="border-b"]:has(h3),
+main div[class*="bg-"]:has(> p):has(h2),
+main div[class*="bg-"]:has(> p):has(h3) {
+  background: linear-gradient(180deg, #0f2442 0%, #0a1930 100%) !important;
+  background-color: #0d2240 !important;
+  border-color: rgba(56, 189, 248, 0.28) !important;
+  color: #f8fafc !important;
+}
+
+main div:has(> h2) h2,
+main div:has(> h2) p,
+main div:has(> h3) h3,
+main div:has(> h3) p,
+main div[class*="border-b"]:has(h2) *,
+main div[class*="border-b"]:has(h3) * {
+  color: #f8fafc !important;
+}
+
+main div:has(> h2) p,
+main div:has(> h3) p {
+  color: #cbd5e1 !important;
+}

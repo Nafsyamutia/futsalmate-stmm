@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary":"#ffffff","surface-variant":"#e0e3e5","surface-dim":"#d8dadc","error-container":"#ffdad6","on-surface":"#191c1e","background":"#f7f9fb","on-error-container":"#93000a","on-background":"#191c1e","primary-fixed":"#6ffbbe","inverse-primary":"#4edea3","on-primary-fixed-variant":"#005236","surface-container-lowest":"#ffffff","surface":"#f7f9fb","on-tertiary-fixed-variant":"#653e00","error":"#ba1a1a","on-tertiary":"#ffffff","tertiary-fixed-dim":"#ffb95f","inverse-surface":"#2d3133","on-secondary":"#ffffff","on-primary-fixed":"#002113","surface-tint":"#006c49","on-error":"#ffffff","on-secondary-container":"#5c647a","on-primary-container":"#00422b","surface-container":"#eceef0","primary":"#006c49","secondary-fixed":"#dae2fd","outline":"#6c7a71","inverse-on-surface":"#eff1f3","secondary":"#565e74","surface-container-low":"#f2f4f6","primary-fixed-dim":"#4edea3","surface-bright":"#f7f9fb","outline-variant":"#bbcabf","on-secondary-fixed-variant":"#3f465c","on-secondary-fixed":"#131b2e","on-tertiary-fixed":"#2a1700","surface-container-high":"#e6e8ea","primary-container":"#10b981","secondary-fixed-dim":"#bec6e0","tertiary":"#855300","tertiary-container":"#e29100","secondary-container":"#dae2fd","on-tertiary-container":"#523200","tertiary-fixed":"#ffddb8","surface-container-highest":"#e0e3e5","on-surface-variant":"#3c4a42"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"gutter-desktop":"1.5rem","space-xl":"1.5rem","space-md":"0.75rem","margin-desktop":"2rem","space-sm":"0.5rem",gutter:"1rem","space-xs":"0.25rem",margin:"1rem","space-lg":"1rem"},fontFamily:{"body-lg":["Inter"],"headline-lg":["Plus Jakarta Sans"],"metric-mono":["Inter"],"headline-sm":["Plus Jakarta Sans"],"display-hero":["Plus Jakarta Sans"],"label-caps":["Plus Jakarta Sans"],"body-md":["Inter"],"display-hero-mobile":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-md-medium":["Inter"]},fontSize:{"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.02em",fontWeight:"700"}],"metric-mono":["13px",{lineHeight:"18px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}],"display-hero":["36px",{lineHeight:"44px",letterSpacing:"-0.03em",fontWeight:"800"}],"label-caps":["11px",{lineHeight:"16px",letterSpacing:"0.06em",fontWeight:"700"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"display-hero-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"800"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-md-medium":["14px",{lineHeight:"20px",fontWeight:"500"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="p-space-lg flex items-center gap-space-md"><div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[24px]">sports_soccer</span></div><div class="flex flex-col min-w-0"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight truncate">FutsalMate</span><span class="font-label-caps text-label-caps bg-primary-fixed text-on-primary-fixed-variant px-space-xs py-0.5 rounded uppercase">STMM</span></div><span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Admin Console</span></div></div><div class="px-space-lg py-space-xs"><div class="bg-surface-container-low rounded-lg p-space-sm flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-caps text-label-caps text-on-surface uppercase">Telegram Bot Sync</span></div><span class="font-metric-mono text-metric-mono text-primary font-semibold">LIVE</span></div></div><nav class="flex flex-col gap-space-xs p-space-md mt-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="ringkasan-presensi-gps" href="#"><span class="material-symbols-outlined text-[20px]">radar</span><span class="font-body-md-medium text-body-md-medium">Presensi GPS &amp; Sesi</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="penyusun-jadwal-siakad" href="#"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span class="font-body-md-medium text-body-md-medium">Penyusun Jadwal Siakad</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg transition-all bg-primary-container text-on-primary-container font-headline-sm" data-path="rekap-ekspor-presensi" href="#"><span class="material-symbols-outlined text-[20px]">table_chart</span><span class="font-body-md-medium text-body-md-medium">Rekap &amp; Ekspor Presensi</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="verifikasi-izin-sop-rag" href="#"><span class="material-symbols-outlined text-[20px]">verified_user</span><span class="font-body-md-medium text-body-md-medium">Verifikasi Izin &amp; SOP</span></a></nav></div><div class="p-space-lg flex flex-col gap-space-md"><div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Radius GOR STMM</span><span class="font-metric-mono text-metric-mono text-primary font-bold">≤ 100 M</span></div><div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden"><div class="bg-primary-container h-full w-4/5 rounded-full"></div></div><span class="font-metric-mono text-metric-mono text-on-surface-variant text-[11px]">Haversine Metric Engine Ready</span></div><div class="flex items-center gap-space-md pt-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0"><span class="font-body-md-medium text-body-md-medium text-on-surface truncate font-semibold">Yusuf Anrula I.</span><span class="font-label-caps text-label-caps text-on-surface-variant uppercase truncate">Ketua Pengurus</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-full shadow-sm"><span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-ping"></span><span class="font-label-caps text-label-caps text-on-primary-container uppercase tracking-wide">SESI LATIHAN AKTIF • GOR STMM</span></div><div class="hidden xl:flex items-center gap-space-xs bg-surface-container-high px-space-sm py-0.5 rounded text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">school</span><span class="font-metric-mono text-metric-mono text-[12px]">Semester Ganjil 2024/2025</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><button class="h-9 px-space-md bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-body-md-medium text-body-md flex items-center gap-space-xs transition-colors shadow-sm"><span class="material-symbols-outlined text-[18px]">sync</span><span>Sinkronisasi Bot</span></button><button class="h-9 px-space-md bg-primary hover:bg-primary-container text-on-primary rounded-lg font-body-md-medium text-body-md flex items-center gap-space-xs transition-colors shadow-sm"><span class="material-symbols-outlined text-[18px]">file_download</span><span>Ekspor Cepat</span></button></div><div class="h-6 w-px bg-surface-variant mx-space-xs"></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen px-space-xl py-space-xl"><div class="flex flex-col w-full">
+<div class="w-full flex flex-col gap-space-lg">
+<!-- Top Action & Navigation Indicator -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider">
+<span>Administrasi &amp; Operasional</span>
+<span>/</span>
+<span class="text-primary font-bold">Rekapitulasi Kehadiran Mahasiswa</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mt-space-xs font-extrabold tracking-tight">Rekap &amp; Ekspor Presensi GOR STMM</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Laporan akumulasi presensi berbasis GPS Haversine, kelayakan turnamen mahasiswa, dan berita acara pelatih.</p>
+</div>
+<!-- Quick Bulk Actions -->
+<div class="flex items-center flex-wrap gap-space-sm">
+<button class="h-10 px-space-md bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-body-md-medium text-body-md flex items-center gap-space-xs transition-all shadow-sm" id="open-config-btn">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Konfigurasi Berita Acara</span>
+</button>
+<button class="h-10 px-space-md bg-secondary text-on-secondary hover:bg-on-secondary-fixed-variant rounded-lg font-body-md-medium text-body-md flex items-center gap-space-xs transition-all shadow-sm" onclick="triggerExport('Google Sheets')">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+<span>Ekspor Google Sheets</span>
+</button>
+<button class="h-10 px-space-md bg-primary hover:bg-on-primary-container text-on-primary rounded-lg font-body-md-medium text-body-md flex items-center gap-space-xs transition-all shadow-sm" onclick="triggerExport('PDF Dokumen')">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Unduh Berita Acara (PDF)</span>
+</button>
+</div>
+</div>
+<!-- Overview Metric Cards (Bento Cluster) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-3 -top-3 w-20 h-20 bg-primary-fixed/25 rounded-full blur-xl group-hover:bg-primary-fixed/40 transition-all pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Mahasiswa Terdaftar</span>
+<span class="p-1.5 rounded-lg bg-surface-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+</span>
+</div>
+<div class="mt-space-md flex items-baseline gap-space-xs">
+<span class="font-display-hero text-display-hero text-on-surface font-extrabold leading-none">38</span>
+<span class="font-body-md text-body-md text-on-surface-variant font-medium">Atlet UKM</span>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center gap-space-xs text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-metric-mono text-metric-mono text-[12px]">3 Jurusan Aktif STMM</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-3 -top-3 w-20 h-20 bg-primary/10 rounded-full blur-xl group-hover:bg-primary/20 transition-all pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Rata-rata Kehadiran</span>
+<span class="p-1.5 rounded-lg bg-surface-container text-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+</span>
+</div>
+<div class="mt-space-md flex items-baseline gap-space-xs">
+<span class="font-display-hero text-display-hero text-primary font-extrabold leading-none">89.2%</span>
+<span class="font-metric-mono text-metric-mono text-on-primary-fixed-variant bg-primary-fixed px-1.5 py-0.5 rounded text-[11px] font-bold">+2.4%</span>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center gap-space-xs text-on-surface-variant">
+<span class="font-metric-mono text-metric-mono text-[12px]">Target Semester: 85.0%</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Total Sesi Selesai</span>
+<span class="p-1.5 rounded-lg bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">event_available</span>
+</span>
+</div>
+<div class="mt-space-md flex items-baseline gap-space-xs">
+<span class="font-display-hero text-display-hero text-on-surface font-extrabold leading-none">24</span>
+<span class="font-body-md text-body-md text-on-surface-variant font-medium">/ 28 Pertemuan</span>
+</div>
+<div class="mt-space-sm pt-space-xs w-full">
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-full w-[85.7%] rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Turnamen DIY Siap</span>
+<span class="p-1.5 rounded-lg bg-surface-container text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">emoji_events</span>
+</span>
+</div>
+<div class="mt-space-md flex items-baseline gap-space-xs">
+<span class="font-display-hero text-display-hero text-on-surface font-extrabold leading-none">31</span>
+<span class="font-body-md text-body-md text-on-surface-variant font-medium">Eligible (≥80%)</span>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-on-surface-variant">
+<span class="font-metric-mono text-metric-mono text-[12px] text-error font-semibold">7 Atlet Butuh Evaluasi</span>
+<span class="font-label-caps text-label-caps text-primary cursor-pointer hover:underline" onclick="filterByEligible(false)">Filter</span>
+</div>
+</div>
+</div>
+<!-- Filter Control Bar -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-space-md items-end">
+<!-- Search Input -->
+<div class="lg:col-span-4 flex flex-col gap-1.5">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Cari Mahasiswa</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[20px] pointer-events-none">search</span>
+<input class="w-full h-11 pl-10 pr-space-md bg-surface-container-low focus:bg-surface-container-lowest rounded-lg text-on-surface font-body-md placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all text-sm" id="table-search" placeholder="Ketik NIM atau Nama Pemain..." type="text"/>
+</div>
+</div>
+<!-- Filter Prodi -->
+<div class="lg:col-span-3 flex flex-col gap-1.5">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Program Studi</label>
+<div class="relative">
+<select class="w-full h-11 px-space-md bg-surface-container-low focus:bg-surface-container-lowest rounded-lg text-on-surface font-body-md appearance-none focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all text-sm cursor-pointer pr-10" id="filter-prodi">
+<option value="ALL">Semua Program Studi (STMM)</option>
+<option value="Manajemen Informasi Komunikasi">Manajemen Informasi Komunikasi</option>
+<option value="Animasi">Animasi</option>
+<option value="Manajemen Teknik Studio Produksi">Manajemen Teknik Studio (MTSP)</option>
+<option value="Manajemen Produksi Siaran">Manajemen Produksi Siaran (Manaprodsi)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Filter Status Kehadiran -->
+<div class="lg:col-span-3 flex flex-col gap-1.5">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Status Presensi Terakhir</label>
+<div class="relative">
+<select class="w-full h-11 px-space-md bg-surface-container-low focus:bg-surface-container-lowest rounded-lg text-on-surface font-body-md appearance-none focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all text-sm cursor-pointer pr-10" id="filter-status">
+<option value="ALL">Semua Status (Tepat, Telat, Izin, Alpha)</option>
+<option value="Hadir Tepat Waktu">Hadir Tepat Waktu</option>
+<option value="Terlambat">Terlambat (&gt;15 Menit)</option>
+<option value="Izin Kuliah">Izin Kuliah Siakad / Sakit</option>
+<option value="Alpha">Tanpa Keterangan (Alpha)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Date Range Filter / Reset -->
+<div class="lg:col-span-2 flex items-center gap-space-xs">
+<button class="w-full h-11 px-space-md bg-surface-container-high hover:bg-surface-dim text-on-surface rounded-lg font-body-md-medium text-body-md flex items-center justify-center gap-space-xs transition-all" id="reset-filter-btn">
+<span class="material-symbols-outlined text-[18px]">filter_alt_off</span>
+<span>Reset</span>
+</button>
+</div>
+</div>
+<!-- Quick Pill Selector -->
+<div class="flex items-center justify-between pt-space-xs border-t-0 flex-wrap gap-space-sm text-sm">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase mr-space-xs">Kategori Cepat:</span>
+<button class="filter-pill active-pill px-3 py-1 rounded-full text-[12px] font-metric-mono font-semibold bg-primary text-on-primary transition-all" onclick="applyQuickTag('ALL')">Semua Skuad</button>
+<button class="filter-pill px-3 py-1 rounded-full text-[12px] font-metric-mono font-semibold bg-surface-container-low text-on-surface hover:bg-surface-container transition-all" onclick="applyQuickTag('ELIGIBLE')">Turnamen Siap (≥80%)</button>
+<button class="filter-pill px-3 py-1 rounded-full text-[12px] font-metric-mono font-semibold bg-surface-container-low text-on-surface hover:bg-surface-container transition-all" onclick="applyQuickTag('EVALUASI')">Butuh Evaluasi (&lt;80%)</button>
+<button class="filter-pill px-3 py-1 rounded-full text-[12px] font-metric-mono font-semibold bg-surface-container-low text-on-surface hover:bg-surface-container transition-all" onclick="applyQuickTag('KIPER')">Kiper Khusus</button>
+</div>
+<div class="text-on-surface-variant font-metric-mono text-metric-mono text-[12px]">
+          Menampilkan <span class="font-bold text-on-surface" id="record-count">5</span> dari 38 Mahasiswa
+        </div>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Table Batch Selection Banner (Hidden by default) -->
+<div class="hidden bg-secondary-fixed text-on-secondary-fixed-variant px-space-lg py-space-sm items-center justify-between" id="batch-banner">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span class="font-body-md-medium text-body-md"><span id="selected-count">0</span> Mahasiswa Terpilih untuk Tindakan Massal</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-1 bg-surface-container-lowest text-on-surface hover:bg-surface-container rounded-lg font-metric-mono text-[12px] font-semibold transition-all" onclick="batchAction('verifikasi')">Verifikasi Izin Bersama</button>
+<button class="px-space-md py-1 bg-primary text-on-primary hover:bg-on-primary-container rounded-lg font-metric-mono text-[12px] font-semibold transition-all" onclick="batchAction('kirim-notif')">Kirim Notif Telegram</button>
+</div>
+</div>
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider">
+<th class="py-space-md px-space-lg w-10">
+<input class="w-4 h-4 rounded text-primary focus:ring-primary cursor-pointer" id="check-all" type="checkbox"/>
+</th>
+<th class="py-space-md px-space-md">Mahasiswa &amp; Posisi</th>
+<th class="py-space-md px-space-md">Program Studi</th>
+<th class="py-space-md px-space-md">Kehadiran (24 Sesi)</th>
+<th class="py-space-md px-space-md">Presensi Terakhir</th>
+<th class="py-space-md px-space-md">Validasi GPS (Haversine)</th>
+<th class="py-space-md px-space-md">Catatan &amp; Izin</th>
+<th class="py-space-md px-space-md">Status Turnamen</th>
+<th class="py-space-md px-space-lg text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-body-md text-sm" id="attendance-table-body">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-md px-space-lg">
+<input class="row-checkbox w-4 h-4 rounded text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-primary text-on-primary font-bold flex items-center justify-center text-xs shrink-0 shadow-sm">
+                    YA
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface truncate text-sm">Yusuf Anrula I.</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-metric-mono text-metric-mono text-[11px] text-on-surface-variant">025241461210</span>
+<span class="bg-surface-container px-1.5 py-0.5 rounded text-[10px] font-metric-mono font-bold text-on-surface">Flank</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface text-sm">Manajemen Informasi Komunikasi</span>
+<span class="font-metric-mono text-metric-mono text-[11px] text-on-surface-variant">Semester 5 • Reguler</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1 w-36">
+<div class="flex items-center justify-between text-xs font-metric-mono">
+<span class="font-bold text-primary">91.7%</span>
+<span class="text-on-surface-variant">22/24</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary-container h-full w-[91.7%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed/40 text-on-primary-fixed-variant text-xs font-metric-mono font-semibold">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>Tepat Waktu (19:12)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-low text-on-surface font-metric-mono text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-primary">radar</span>
+<span>Radius 24m (GOR STMM)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md max-w-xs">
+<span class="text-on-surface-variant text-xs truncate block" title="Hadir tepat waktu sebelum briefing pelatih.">Hadir sebelum briefing pelatih</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-[11px] font-bold uppercase">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+                  Eligible Turnamen
+                </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" onclick="viewLogModal('Yusuf Anrula', '24m', '19:12:04 WIB', '-7.7583, 110.3621')" title="Detail Log GPS">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" onclick="openManualEdit('Yusuf Anrula', 'Hadir Tepat Waktu')" title="Edit Presensi Manual">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-md px-space-lg">
+<input class="row-checkbox w-4 h-4 rounded text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-on-surface text-surface-container-lowest font-bold flex items-center justify-center text-xs shrink-0 shadow-sm">
+                    RP
+                  </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface truncate text-sm">Rafi Pratama</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed font-bold text-[9px] px-1 rounded">KAPTEN</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-metric-mono text-metric-mono text-[11px] text-on-surface-variant">025241461139</span>
+<span class="bg-surface-container px-1.5 py-0.5 rounded text-[10px] font-metric-mono font-bold text-on-surface">Pivot</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface text-sm">Manajemen Produksi Siaran</span>
+<span class="font-metric-mono text-metric-mono text-[11px] text-on-surface-variant">Semester 7 • Manaprodsi</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1 w-36">
+<div class="flex items-center justify-between text-xs font-metric-mono">
+<span class="font-bold text-primary">95.8%</span>
+<span class="text-on-surface-variant">23/24</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary-container h-full w-[95.8%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed/40 text-on-primary-fixed-variant text-xs font-metric-mono font-semibold">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>Tepat Waktu (19:05)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-low text-on-surface font-metric-mono text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-primary">radar</span>
+<span>Radius 12m (GOR STMM)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md max-w-xs">
+<span class="text-on-surface-variant text-xs truncate block" title="Memimpin pemanasan tim inti">Memimpin pemanasan tim inti</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-[11px] font-bold uppercase">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+                  Eligible Turnamen
+                </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" onclick="viewLogModal('Rafi Pratama', '12m', '19:05:22 WIB', '-7.7582, 110.3620')" title="Detail Log GPS">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" onclick="openManualEdit('Rafi Pratama', 'Hadir Tepat Waktu')" title="Edit Presensi Manual">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-md px-space-lg">
+<input class="row-checkbox w-4 h-4 rounded text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-secondary text-on-secondary font-bold flex items-center justify-center text-xs shrink-0 shadow-sm">
+                    BS
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface truncate text-sm">Bagus Santoso</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-metric-mono text-metric-mono text-[11px] text-on-surface-variant">025141461200</span>
+<span class="bg-surface-container px-1.5 py-0.5 rounded text-[10px] font-metric-mono font-bold text-on-surface">Kiper Utama</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface text-sm">Animasi</span>
+<span class="font-metric-mono text-metric-mono text-[11px] text-on-surface-variant">Semester 3 • Animasi 3D</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1 w-36">
+<div class="flex items-center justify-between text-xs font-metric-mono">
+<span class="font-bold text-tertiary">75.0%</span>
+<span class="text-on-surface-variant">18/24</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-tertiary-container h-full w-[75.0%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface text-xs font-metric-mono font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Izin Kuliah Praktik</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-metric-mono text-[11px]">
+<span class="material-symbols-outlined text-[14px]">history_toggle_off</span>
+<span>Izin Sinkron Siakad</span>
+</div>
+</td>
+<td class="py-space-md px-space-md max-w-xs">
+<span class="text-on-surface-variant text-xs truncate block" title="Render Final Project Studio Animasi STMM di Lab Animasi">Render Final Studio Animasi di Lab</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-caps text-[11px] font-bold uppercase">
+<span class="material-symbols-outlined text-[13px]">warning</span>
+                  Perlu Evaluasi
+                </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" onclick="viewLogModal('Bagus Santoso', 'Izin Lab', 'Surat Tugas Terlampir', 'Lab Animasi STMM')" title="Detail Log GPS">
+<span class="material-symbols-outlined text-[18px]">description</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" onclick="openManualEdit('Bagus Santoso', 'Izin Kuliah')" title="Edit Presensi Manual">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-md px-space-lg">
+<input class="row-checkbox w-4 h-4 rounded text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-surface-dim text-on-surface font-bold flex items-center justify-center text-xs shrink-0 shadow-sm">
+                    DN
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface truncate text-sm">Dimas Nugroho</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-metric-mono text-metric-mono text-[11px] text-on-surface-variant">025241461188</span>
+<span class="bg-surface-container px-1.5 py-0.5 rounded text-[10px] font-metric-mono font-bold text-on-surface">Flank</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface text-sm">Manajemen Teknik Studio</span>
+<span class="font-metric-mono text-metric-mono text-[11px] text-on-surface-variant">Semester 5 • MTSP</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1 w-36">
+<div class="flex items-center justify-between text-xs font-metric-mono">
+<span class="font-bold text-tertiary">83.3%</span>
+<span class="text-on-surface-variant">20/24</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary-container h-full w-[83.3%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed/50 text-on-tertiary-fixed-variant text-xs font-metric-mono font-semibold">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+<span>Terlambat (19:35)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-low text-on-surface font-metric-mono text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-primary">radar</span>
+<span>Radius 48m (GOR STMM)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md max-w-xs">
+<span class="text-on-surface-variant text-xs truncate block" title="Kepadatan jalan Jl. Magelang, terlambat 20 menit">Macet Jl. Magelang (20m telat)</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-[11px] font-bold uppercase">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+                  Eligible Turnamen
+                </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" onclick="viewLogModal('Dimas Nugroho', '48m', '19:35:10 WIB', '-7.7580, 110.3625')" title="Detail Log GPS">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" onclick="openManualEdit('Dimas Nugroho', 'Terlambat')" title="Edit Presensi Manual">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-md px-space-lg">
+<input class="row-checkbox w-4 h-4 rounded text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-error-container text-on-error-container font-bold flex items-center justify-center text-xs shrink-0 shadow-sm">
+                    AF
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface truncate text-sm">Alif Faturrohman</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-metric-mono text-metric-mono text-[11px] text-on-surface-variant">025241461304</span>
+<span class="bg-surface-container px-1.5 py-0.5 rounded text-[10px] font-metric-mono font-bold text-on-surface">Flank / Anchor</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface text-sm">Animasi</span>
+<span class="font-metric-mono text-metric-mono text-[11px] text-on-surface-variant">Semester 3 • Game Art</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1 w-36">
+<div class="flex items-center justify-between text-xs font-metric-mono">
+<span class="font-bold text-error">70.8%</span>
+<span class="text-on-surface-variant">17/24</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-error h-full w-[70.8%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-xs font-metric-mono font-semibold">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Alpha (Tanpa Kabar)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container text-outline font-metric-mono text-[11px]">
+<span class="material-symbols-outlined text-[14px]">location_off</span>
+<span>Tidak Terdeteksi</span>
+</div>
+</td>
+<td class="py-space-md px-space-md max-w-xs">
+<span class="text-error text-xs font-medium truncate block" title="Tidak ada surat izin / bot alert diabaikan">Bot alert tidak direspons</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-caps text-[11px] font-bold uppercase">
+<span class="material-symbols-outlined text-[13px]">warning</span>
+                  Perlu Evaluasi
+                </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" onclick="viewLogModal('Alif Faturrohman', 'Tidak Ada', 'N/A', 'N/A')" title="Detail Log GPS">
+<span class="material-symbols-outlined text-[18px]">explore_off</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" onclick="openManualEdit('Alif Faturrohman', 'Alpha')" title="Edit Presensi Manual">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="p-space-md bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm text-on-surface-variant text-xs font-metric-mono">
+<span>Baris per halaman:</span>
+<select class="bg-surface-container-lowest text-on-surface px-2 py-1 rounded text-xs focus:outline-none cursor-pointer">
+<option>10 Baris</option>
+<option selected="">25 Baris</option>
+<option>50 Baris</option>
+<option>Semua (38 Atlet)</option>
+</select>
+<span class="hidden sm:inline">|</span>
+<span class="hidden sm:inline">Halaman 1 dari 2</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg bg-surface-container text-on-surface flex items-center justify-center hover:bg-surface-container-high transition-all disabled:opacity-40" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-metric-mono text-xs font-bold flex items-center justify-center shadow-sm">1</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container text-on-surface font-metric-mono text-xs font-semibold flex items-center justify-center hover:bg-surface-container-high transition-all">2</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container text-on-surface flex items-center justify-center hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Export & Berita Acara Preview Section (Bespoke Bottom Split Layout) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mt-space-md">
+<!-- Visual Document Preview Card -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between pb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="p-2 rounded-lg bg-primary-fixed/50 text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[22px]">assignment</span>
+</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Format Dokumen Berita Acara STMM</span>
+<span class="font-metric-mono text-metric-mono text-[11px] text-on-surface-variant">Standar Pengesahan Biro Kemahasiswaan &amp; Pelatih Joko Susilo</span>
+</div>
+</div>
+<span class="font-label-caps text-label-caps bg-surface-container text-primary font-bold px-2 py-1 rounded">A4 PORTRAIT</span>
+</div>
+<!-- Simulated Document Paper Sheet -->
+<div class="bg-surface-container-low p-space-lg rounded-lg shadow-inner flex flex-col gap-space-sm text-xs font-mono">
+<div class="flex justify-between items-center text-on-surface font-bold pb-2">
+<span>BERITA ACARA KEHADIRAN UKM FUTSAL STMM</span>
+<span class="text-primary">NO: 042/BA-FUTSAL/STMM/XI/2024</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-on-surface-variant text-[11px]">
+<div>Periode: <strong>Semester Ganjil 2024/2025</strong></div>
+<div>Tempat: <strong>GOR Futsal MMTC Yogyakarta</strong></div>
+<div>Total Pertemuan: <strong>24 Sesi Resmi</strong></div>
+<div>GPS Engine: <strong>Haversine Strict Radius ≤100m</strong></div>
+</div>
+<!-- Mini Table Preview inside Document -->
+<div class="mt-2 bg-surface-container-lowest rounded p-2 text-[10px]">
+<div class="flex justify-between text-on-surface-variant font-bold pb-1">
+<span>NAMA ATLET</span>
+<span>PRODI</span>
+<span>PERSENTASE</span>
+<span>STATUS TURNAMEN</span>
+</div>
+<div class="flex justify-between py-0.5 text-on-surface">
+<span>Yusuf Anrula I. (025241461210)</span>
+<span>MIK</span>
+<span class="text-primary font-bold">91.7%</span>
+<span class="text-primary font-semibold">ELIGIBLE</span>
+</div>
+<div class="flex justify-between py-0.5 text-on-surface">
+<span>Rafi Pratama (025241461139)</span>
+<span>Manaprodsi</span>
+<span class="text-primary font-bold">95.8%</span>
+<span class="text-primary font-semibold">ELIGIBLE</span>
+</div>
+<div class="flex justify-between py-0.5 text-on-surface">
+<span>Bagus Santoso (025141461200)</span>
+<span>Animasi</span>
+<span class="text-tertiary font-bold">75.0%</span>
+<span class="text-error font-semibold">EVALUASI</span>
+</div>
+</div>
+<!-- Signatures preview block -->
+<div class="grid grid-cols-2 gap-4 mt-space-md pt-space-xs text-center text-[10px]">
+<div class="flex flex-col items-center">
+<span class="text-on-surface-variant">Mengetahui &amp; Menyetujui,</span>
+<span class="font-bold text-on-surface mt-0.5">Pelatih Kepala UKM Futsal</span>
+<div class="h-10 flex items-center justify-center my-1 text-primary">
+<span class="material-symbols-outlined text-[32px]">signature</span>
+</div>
+<span class="font-bold text-on-surface">Coach Joko Susilo</span>
+<span class="text-on-surface-variant text-[9px]">Lisensi AFC Futsal Level 1</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-on-surface-variant">Yogyakarta, 18 November 2024</span>
+<span class="font-bold text-on-surface mt-0.5">Ketua Pengurus Harian</span>
+<div class="h-10 flex items-center justify-center my-1 text-primary">
+<span class="material-symbols-outlined text-[32px]">draw</span>
+</div>
+<span class="font-bold text-on-surface">Yusuf Anrula I.</span>
+<span class="text-on-surface-variant text-[9px]">NIM. 025241461210</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between text-xs text-on-surface-variant">
+<span>Stempel digital otomatis diverifikasi server MMTC</span>
+<button class="font-metric-mono font-bold text-primary hover:underline flex items-center gap-1" onclick="triggerExport('PDF Dokumen')">
+<span>Cetak PDF Sekarang</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Sync Hub & Automation Status -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<!-- Live Sync Card -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="p-2 rounded-lg bg-surface-container text-primary">
+<span class="material-symbols-outlined text-[20px]">cloud_sync</span>
+</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Sinkronisasi Siakad &amp; Cloud</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Jalur Integrasi API Kampus</span>
+</div>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span>
+</div>
+<div class="flex flex-col gap-space-xs text-sm">
+<div class="flex items-center justify-between py-1.5 px-space-sm bg-surface-container-low rounded-lg">
+<span class="text-on-surface-variant font-body-md text-xs">Google Sheets Master UKM</span>
+<span class="font-metric-mono text-metric-mono text-primary text-[11px] font-bold">Sinkron Otomatis (05 Menit Lalu)</span>
+</div>
+<div class="flex items-center justify-between py-1.5 px-space-sm bg-surface-container-low rounded-lg">
+<span class="text-on-surface-variant font-body-md text-xs">Siakad STMM API Presensi</span>
+<span class="font-metric-mono text-metric-mono text-primary text-[11px] font-bold">Terhubung (OAuth 2.0)</span>
+</div>
+<div class="flex items-center justify-between py-1.5 px-space-sm bg-surface-container-low rounded-lg">
+<span class="text-on-surface-variant font-body-md text-xs">Telegram Bot @FutsalMateBot</span>
+<span class="font-metric-mono text-metric-mono text-primary text-[11px] font-bold">Polling Aktif (38 Subscribed)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm mt-space-xs">
+<button class="w-full h-10 px-space-md bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-body-md-medium text-body-md flex items-center justify-center gap-space-xs transition-all shadow-sm" id="sync-btn" onclick="triggerManualSync()">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span>Sinkronisasi Data Sekarang</span>
+</button>
+</div>
+</div>
+<!-- Coach Note & Tournament Readiness Card -->
+<div class="bg-primary text-on-primary p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-primary-fixed uppercase tracking-wider">Instruksi Coach Joko Susilo</span>
+<span class="font-metric-mono text-metric-mono text-[11px] text-primary-fixed">15 Nov 2024</span>
+</div>
+<p class="font-body-md text-body-md text-on-primary mt-space-xs italic">
+              "Pemain dengan presensi di bawah 80% tidak dimasukkan ke dalam susunan starting roster Piala Rektor DIY. Rekapitulasi final diserahkan maksimal hari Jumat."
+            </p>
+</div>
+<div class="mt-space-md pt-space-md border-t-0 flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary-fixed">sports_score</span>
+<span class="font-metric-mono text-metric-mono text-[12px] font-semibold text-primary-fixed">Turnamen DIY: 12 Hari Lagi</span>
+</div>
+<button class="px-space-md py-1 bg-surface-container-lowest text-primary hover:bg-surface-container font-metric-mono text-[12px] font-bold rounded-lg transition-all shadow-sm" onclick="applyQuickTag('ELIGIBLE')">
+              Kunci Roster
+            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Settings / Export Configuration Modal (Backdrop + Window) -->
+<div class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm hidden items-center justify-center p-space-lg" id="export-modal">
+<div class="bg-surface-container-lowest w-full max-w-xl rounded-2xl shadow-xl overflow-hidden flex flex-col animate-in fade-in zoom-in duration-200">
+<!-- Modal Header -->
+<div class="p-space-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="p-2 rounded-lg bg-primary text-on-primary">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Konfigurasi Ekspor &amp; Berita Acara</h3>
+<p class="font-metric-mono text-metric-mono text-on-surface-variant text-[11px]">Kustomisasi kolom dan tanda tangan resmi PDF</p>
+</div>
+</div>
+<button class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all" id="close-config-btn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-space-xl flex flex-col gap-space-md overflow-y-auto max-h-[75vh]">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Pilih Kolom Data yang Ditampilkan</label>
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<label class="flex items-center gap-2 text-sm text-on-surface cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary" type="checkbox"/>
+<span>Nomor Induk Mahasiswa (NIM)</span>
+</label>
+<label class="flex items-center gap-2 text-sm text-on-surface cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary" type="checkbox"/>
+<span>Posisi Skuad Futsal</span>
+</label>
+<label class="flex items-center gap-2 text-sm text-on-surface cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary" type="checkbox"/>
+<span>Persentase Kehadiran</span>
+</label>
+<label class="flex items-center gap-2 text-sm text-on-surface cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary" type="checkbox"/>
+<span>Validasi Koordinat GPS</span>
+</label>
+<label class="flex items-center gap-2 text-sm text-on-surface cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary" type="checkbox"/>
+<span>Keterangan Izin / Sakit</span>
+</label>
+<label class="flex items-center gap-2 text-sm text-on-surface cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary" type="checkbox"/>
+<span>Status Turnamen (Eligible)</span>
+</label>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs pt-space-sm">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Format Tanda Tangan Dokumen</label>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+<span class="font-body-md-medium text-body-md text-on-surface font-semibold text-xs">Penandatangan 1: Pelatih</span>
+<input class="h-9 px-space-sm bg-surface-container-lowest rounded text-on-surface text-xs focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="Coach Joko Susilo"/>
+<input class="h-9 px-space-sm bg-surface-container-lowest rounded text-on-surface text-xs focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="Lisensi AFC Futsal Level 1"/>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+<span class="font-body-md-medium text-body-md text-on-surface font-semibold text-xs">Penandatangan 2: Ketua UKM</span>
+<input class="h-9 px-space-sm bg-surface-container-lowest rounded text-on-surface text-xs focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="Yusuf Anrula I."/>
+<input class="h-9 px-space-sm bg-surface-container-lowest rounded text-on-surface text-xs focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="Ketua Pengurus Harian (NIM. 025241461210)"/>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs pt-space-sm">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Opsi Keamanan &amp; Verifikasi</label>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 text-sm text-on-surface cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary" type="checkbox"/>
+<span>Sertakan Stempel Digital &amp; QR Code Verifikasi STMM</span>
+</label>
+<label class="flex items-center gap-2 text-sm text-on-surface cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary" type="checkbox"/>
+<span>Kunci file PDF dengan metadata SHA-256</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="p-space-lg bg-surface-container-low flex items-center justify-end gap-space-sm">
+<button class="px-space-md h-10 bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-body-md-medium text-body-md transition-all" id="close-modal-alt">Batal</button>
+<button class="px-space-md h-10 bg-primary hover:bg-on-primary-container text-on-primary rounded-lg font-body-md-medium text-body-md flex items-center gap-space-xs transition-all shadow-sm" onclick="saveConfigAndExport()">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Simpan &amp; Buat PDF</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Toast Notification Template -->
+<div class="fixed bottom-6 right-6 z-50 bg-on-surface text-surface-container-lowest px-space-lg py-space-md rounded-xl shadow-xl flex items-center gap-space-md transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none" id="toast">
+<span class="material-symbols-outlined text-primary-fixed text-[22px]" id="toast-icon">check_circle</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-xs" id="toast-title">Sinkronisasi Berhasil</span>
+<span class="font-body-md text-body-md text-[11px] text-surface-dim" id="toast-desc">Data Google Sheets dan Presensi diperbarui.</span>
+</div>
+</div>
+<!-- Interactive Scripts -->
+<script>
+    // Selection state handling
+    const checkAll = document.getElementById('check-all');
+    const rowCheckboxes = document.querySelectorAll('.row-checkbox');
+    const batchBanner = document.getElementById('batch-banner');
+    const selectedCountSpan = document.getElementById('selected-count');
+
+    function updateBatchState() {
+      const selected = document.querySelectorAll('.row-checkbox:checked').length;
+      if (selected > 0) {
+        batchBanner.classList.remove('hidden');
+        batchBanner.classList.add('flex');
+        selectedCountSpan.textContent = selected;
+      } else {
+        batchBanner.classList.add('hidden');
+        batchBanner.classList.remove('flex');
+      }
+    }
+
+    if (checkAll) {
+      checkAll.addEventListener('change', (e) => {
+        rowCheckboxes.forEach(cb => cb.checked = e.target.checked);
+        updateBatchState();
+      });
+    }
+
+    rowCheckboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        const allChecked = Array.from(rowCheckboxes).every(c => c.checked);
+        if (checkAll) checkAll.checked = allChecked;
+        updateBatchState();
+      });
+    });
+
+    // Search filter simulation
+    const searchInput = document.getElementById('table-search');
+    const tableBody = document.getElementById('attendance-table-body');
+    const recordCount = document.getElementById('record-count');
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        let visibleRows = 0;
+        const rows = tableBody.querySelectorAll('tr');
+        rows.forEach(row => {
+          const text = row.innerText.toLowerCase();
+          if (text.includes(query)) {
+            row.style.display = '';
+            visibleRows++;
+          } else {
+            row.style.display = 'none';
+          }
+        });
+        if (recordCount) recordCount.textContent = visibleRows;
+      });
+    }
+
+    // Modal Control
+    const modal = document.getElementById('export-modal');
+    const openConfigBtn = document.getElementById('open-config-btn');
+    const closeConfigBtn = document.getElementById('close-config-btn');
+    const closeModalAlt = document.getElementById('close-modal-alt');
+
+    function openModal() {
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    if (openConfigBtn) openConfigBtn.addEventListener('click', openModal);
+    if (closeConfigBtn) closeConfigBtn.addEventListener('click', closeModal);
+    if (closeModalAlt) closeModalAlt.addEventListener('click', closeModal);
+
+    // Toast utility
+    function showToast(title, desc, icon = 'check_circle') {
+      const toast = document.getElementById('toast');
+      const toastTitle = document.getElementById('toast-title');
+      const toastDesc = document.getElementById('toast-desc');
+      const toastIcon = document.getElementById('toast-icon');
+
+      if (!toast) return;
+      toastTitle.textContent = title;
+      toastDesc.textContent = desc;
+      toastIcon.textContent = icon;
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3500);
+    }
+
+    // Export function simulation
+    function triggerExport(format) {
+      showToast(`Mengunduh Rekap ${format}`, `Memproses berita acara GOR STMM untuk 38 atlet...`, 'download');
+    }
+
+    function saveConfigAndExport() {
+      closeModal();
+      showToast('Konfigurasi Disimpan', 'File Berita Acara PDF resmi sedang digenerate...', 'picture_as_pdf');
+    }
+
+    function triggerManualSync() {
+      const syncBtn = document.getElementById('sync-btn');
+      if (syncBtn) {
+        syncBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Menghubungi Server STMM...</span>';
+        setTimeout(() => {
+          syncBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">sync</span><span>Sinkronisasi Data Sekarang</span>';
+          showToast('Sinkronisasi Sukses', 'Presensi Telegram Bot dan Siakad berhasil diperbarui.', 'done_all');
+        }, 1200);
+      }
+    }
+
+    function batchAction(action) {
+      if (action === 'verifikasi') {
+        showToast('Izin Diverifikasi', 'Mahasiswa terpilih telah disetujui status izinnya.', 'verified');
+      } else {
+        showToast('Pesan Telegram Terkirim', 'Pemberitahuan absensi terkirim ke mahasiswa terkait.', 'send');
+      }
+    }
+
+    function viewLogModal(nama, radius, jam, coord) {
+      showToast(`Log GPS: ${nama}`, `Radius: ${radius} | Waktu: ${jam} | Koordinat: ${coord}`, 'radar');
+    }
+
+    function openManualEdit(nama, currentStatus) {
+      showToast(`Mode Edit: ${nama}`, `Status saat ini: ${currentStatus}. Membuka formulir pengurus...`, 'edit');
+    }
+
+    // Quick tag filters
+    function applyQuickTag(tag) {
+      const pills = document.querySelectorAll('.filter-pill');
+      pills.forEach(p => {
+        p.classList.remove('bg-primary', 'text-on-primary');
+        p.classList.add('bg-surface-container-low', 'text-on-surface');
+      });
+
+      const eventTarget = window.event ? window.event.target : null;
+      if (eventTarget && eventTarget.classList.contains('filter-pill')) {
+        eventTarget.classList.add('bg-primary', 'text-on-primary');
+        eventTarget.classList.remove('bg-surface-container-low', 'text-on-surface');
+      }
+
+      const rows = tableBody.querySelectorAll('tr');
+      let visible = 0;
+      rows.forEach(row => {
+        const text = row.innerText;
+        if (tag === 'ALL') {
+          row.style.display = '';
+          visible++;
+        } else if (tag === 'ELIGIBLE' && text.includes('Eligible Turnamen')) {
+          row.style.display = '';
+          visible++;
+        } else if (tag === 'EVALUASI' && text.includes('Perlu Evaluasi')) {
+          row.style.display = '';
+          visible++;
+        } else if (tag === 'KIPER' && text.includes('Kiper')) {
+          row.style.display = '';
+          visible++;
+        } else {
+          row.style.display = 'none';
+        }
+      });
+      if (recordCount) recordCount.textContent = visible;
+    }
+
+    // Reset filter
+    const resetBtn = document.getElementById('reset-filter-btn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        const selectProdi = document.getElementById('filter-prodi');
+        const selectStatus = document.getElementById('filter-status');
+        if (selectProdi) selectProdi.value = 'ALL';
+        if (selectStatus) selectStatus.value = 'ALL';
+        applyQuickTag('ALL');
+        showToast('Filter Direset', 'Menampilkan kembali semua data mahasiswa.', 'restart_alt');
+      });
+    }
+  </script>
+</div></main></div></body></html>
