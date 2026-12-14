@@ -24,12 +24,16 @@ if (str_contains($redirectTo, '://')) {
 
 $totalAtlet = (int)$pdo->query("SELECT COUNT(*) FROM anggota WHERE role != 'Pelatih'")->fetchColumn();
 
+$tokenHint = (defined('TELEGRAM_BOT_TOKEN') && TELEGRAM_BOT_TOKEN !== '')
+    ? 'Token aktif (' . substr(TELEGRAM_BOT_TOKEN, 0, 10) . '...)'
+    : 'Token belum dikonfigurasi';
+
 $msgMap = [
     '/checkin_reminder'       => 'Pengingat presensi H-3 jam dikirim ke grup @futsal_stmm_official (' . $totalAtlet . ' anggota).',
     '/request_gps'            => 'Permintaan Send My Current Location (Haversine <=100m) disiarkan ke anggota aktif.',
     '/broadcast_announcement' => 'Pengumuman sesi latihan + Inline Keyboard [Ikut Latihan] terkirim ke Telegram Bot.',
     '/close_session'          => 'Sesi latihan ditutup & presensi dikunci. Peserta belum check-in ditandai Tanpa Keterangan.',
-    '/sync_status'            => 'Sinkronisasi Bot @FutsalMate_STMM_Bot & database MySQL selesai.',
+    '/sync_status'            => 'Sinkronisasi Bot ' . (defined('TELEGRAM_BOT_USERNAME') ? TELEGRAM_BOT_USERNAME : '@FutsalMate_STMM_Bot') . ' & database MySQL selesai. ' . $tokenHint . '.',
 ];
 
 if ($command === '/close_session' && is_admin_or_coach()) {

@@ -63,7 +63,38 @@ function sync_knowledge_base_folder(PDO $pdo): int
     return $synced;
 }
 
-function query_sop_rag(PDO $pdo, string $question): array
+require_once __DIR__ . '/gemini_service.php';
+
+/**
+ * Memanggil layanan terpusat Google Gemini API untuk merangkum jawaban SOP berbasis konteks RAG.
+ */
+function call_gemini_sop_ai(PDO $pdo, int $userId, string $question, string $contextText): ?string
+{
+    if (!gemini_is_configured()) {
+        return null;
+    }
+
+    $systemInstruction = "Kamu adalah asisten resmi UKM Futsal STMM (MMTC Yogyakarta) @FutsalMate_STMM_Bot.\n"
+        . "Jawab pertanyaan anggota secara singkat, ramah, jelas, dan akurat dalam Bahasa Indonesia HANYA berdasarkan dokumen SOP berikut.\n"
+        . "Jika informasi tidak ada di dokumen SOP, katakan terus terang bahwa aturan spesifik belum tercantum dan arahkan ke pengurus.\n\n"
+        . "=== DOKUMEN SOP REFERENSI ===\n{$contextText}";
+
+    $res = gemini_call_api(
+        $pdo,
+        $userId,
+        'sop_rag',
+        [['role' => 'user', 'parts' => [['text' => $question]]]],
+        $systemInstruction,
+        ['temperature' => 0.2, 'max_tokens' => 360]
+    );
+
+    if ($res['ok'] && !empty($res['text'])) {
+        return trim(str_replace(['**', '##', '#'], '', $res['text']));
+    }
+    return null;
+}
+
+function query_sop_rag(PDO $pdo, string $question, bool $allowAi = true, int $userId = 0): array
 {
     $start = microtime(true);
     $qClean = strtolower(trim(preg_replace('/[^a-z0-9\s%]/i', ' ', $question)));
@@ -167,7 +198,29 @@ function query_sop_rag(PDO $pdo, string $question): array
 
     $elapsedMs = max(12, (int)round((microtime(true) - $start) * 1000));
 
-    if ($bestDoc === null) {
+    // Kumpulkan konteks SOP untuk Gemini AI jika tersedia
+    $aiAnswer = null;
+    if ($allowAi && defined('GEMINI_API_KEY') && GEMINI_API_KEY !== '') {
+        $contextParts = [];
+        if ($bestDoc !== null) {
+            $docText = $bestDoc['isi_sop'];
+            if (!empty($bestDoc['file_sumber']) && is_file(KB_DIR . DIRECTORY_SEPARATOR . basename($bestDoc['file_sumber']))) {
+                $rawMd = file_get_contents(KB_DIR . DIRECTORY_SEPARATOR . basename($bestDoc['file_sumber']));
+                if ($rawMd !== false) {
+                    $docText = $rawMd;
+                }
+            }
+            $contextParts[] = "[{$bestDoc['pasal']} - {$bestDoc['topik']}]\n" . mb_substr($docText, 0, 2200);
+        } else {
+            foreach (array_slice($docs, 0, 4) as $d) {
+                $contextParts[] = "[{$d['pasal']} - {$d['topik']}]\n" . mb_substr((string)$d['isi_sop'], 0, 600);
+            }
+        }
+        $aiAnswer = call_gemini_sop_ai($pdo, $userId, $question, implode("\n\n", $contextParts));
+        $elapsedMs = max(12, (int)round((microtime(true) - $start) * 1000));
+    }
+
+    if ($bestDoc === null && $aiAnswer === null) {
         return [
             'found'      => false,
             'score'      => 0.0,
@@ -180,14 +233,29 @@ function query_sop_rag(PDO $pdo, string $question): array
         ];
     }
 
+    if ($bestDoc === null && $aiAnswer !== null) {
+        return [
+            'found'      => true,
+            'score'      => 0.85,
+            'topik'      => 'Gemini AI SOP Assistant',
+            'pasal'      => 'Ringkasan SOP',
+            'quote'      => $aiAnswer,
+            'note'       => 'Dijawab oleh Google Gemini AI berdasarkan basis pengetahuan UKM Futsal MMTC Yogyakarta.',
+            'file_sumber'=> 'knowledge_base/ (Gemini AI)',
+            'elapsed_ms' => $elapsedMs,
+        ];
+    }
+
     return [
         'found'      => true,
         'score'      => $bestScore,
         'topik'      => $bestDoc['topik'],
         'pasal'      => $bestDoc['pasal'] ?: 'Aturan UKM',
-        'quote'      => $bestExcerpt ?: $bestDoc['isi_sop'],
-        'note'       => 'Jawaban dirangkum otomatis dari basis pengetahuan resmi UKM Futsal MMTC Yogyakarta.',
-        'file_sumber'=> $bestDoc['file_sumber'] ?: 'Database knowledge_sop',
+        'quote'      => $aiAnswer ?: ($bestExcerpt ?: $bestDoc['isi_sop']),
+        'note'       => $aiAnswer
+            ? 'Dijawab oleh Google Gemini AI (' . GEMINI_MODEL . ') berbasis dokumen SOP resmi UKM Futsal MMTC.'
+            : 'Jawaban dirangkum otomatis dari basis pengetahuan resmi UKM Futsal MMTC Yogyakarta.',
+        'file_sumber'=> ($bestDoc['file_sumber'] ?: 'Database knowledge_sop') . ($aiAnswer ? ' • Gemini AI' : ''),
         'elapsed_ms' => $elapsedMs,
     ];
 }

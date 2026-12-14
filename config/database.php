@@ -46,6 +46,66 @@ function initialize_database_from_sql(PDO $pdo): void
     }
 }
 
+function ensure_ai_schema(PDO $pdo): void
+{
+    static $checked = false;
+    if ($checked) {
+        return;
+    }
+    $checked = true;
+
+    $pdo->exec(
+        "CREATE TABLE IF NOT EXISTS `ai_conversations` (
+          `id_conv` VARCHAR(36) NOT NULL,
+          `id_user` INT NOT NULL,
+          `feature` VARCHAR(40) NOT NULL DEFAULT 'assistant',
+          `title` VARCHAR(160) NOT NULL,
+          `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+          PRIMARY KEY (`id_conv`),
+          KEY `idx_aiconv_user` (`id_user`),
+          CONSTRAINT `fk_aiconv_user` FOREIGN KEY (`id_user`)
+            REFERENCES `users` (`id_user`) ON DELETE CASCADE ON UPDATE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+    );
+
+    $pdo->exec(
+        "CREATE TABLE IF NOT EXISTS `ai_messages` (
+          `id_msg` BIGINT NOT NULL AUTO_INCREMENT,
+          `id_conv` VARCHAR(36) NOT NULL,
+          `role` ENUM('user','model') NOT NULL,
+          `content` MEDIUMTEXT NOT NULL,
+          `model` VARCHAR(80) NULL,
+          `tokens_used` INT NOT NULL DEFAULT 0,
+          `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          PRIMARY KEY (`id_msg`),
+          KEY `idx_aimsg_conv` (`id_conv`),
+          CONSTRAINT `fk_aimsg_conv` FOREIGN KEY (`id_conv`)
+            REFERENCES `ai_conversations` (`id_conv`) ON DELETE CASCADE ON UPDATE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+    );
+
+    $pdo->exec(
+        "CREATE TABLE IF NOT EXISTS `ai_usage_logs` (
+          `id_log` BIGINT NOT NULL AUTO_INCREMENT,
+          `id_user` INT NULL,
+          `feature` VARCHAR(50) NOT NULL,
+          `model` VARCHAR(80) NOT NULL,
+          `status` ENUM('success','fallback','rate_limited','error','unconfigured') NOT NULL,
+          `http_code` SMALLINT NOT NULL DEFAULT 0,
+          `response_time_ms` INT NOT NULL DEFAULT 0,
+          `prompt_tokens` INT NOT NULL DEFAULT 0,
+          `candidates_tokens` INT NOT NULL DEFAULT 0,
+          `total_tokens` INT NOT NULL DEFAULT 0,
+          `error_message` VARCHAR(255) NULL,
+          `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          PRIMARY KEY (`id_log`),
+          KEY `idx_ailog_created` (`created_at`),
+          KEY `idx_ailog_feature` (`feature`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+    );
+}
+
 function get_pdo(): PDO
 {
     static $pdo = null;
@@ -79,6 +139,15 @@ function get_pdo(): PDO
                 initialize_database_from_sql($pdo);
             }
         }
+
+        // Pastikan kolom foto_profil tersedia di tabel anggota pada DB lama
+        $colCheck = $pdo->query("SHOW COLUMNS FROM `anggota` LIKE 'foto_profil'")->fetchColumn();
+        if (!$colCheck) {
+            $pdo->exec("ALTER TABLE `anggota` ADD COLUMN `foto_profil` VARCHAR(255) NULL DEFAULT NULL AFTER `role`");
+        }
+
+        // Pastikan tabel AI (conversations, messages, usage_logs) tersedia pada DB lama
+        ensure_ai_schema($pdo);
 
         return $pdo;
     } catch (Throwable $e) {

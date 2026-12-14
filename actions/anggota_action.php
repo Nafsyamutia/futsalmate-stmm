@@ -14,6 +14,34 @@ verify_csrf();
 $pdo = get_pdo();
 $action = $_POST['action'] ?? '';
 
+/**
+ * Helper upload foto profil anggota (jpg/png/webp <= 2MB).
+ */
+function handle_profile_photo_upload(int $tgId): ?string
+{
+    if (empty($_FILES['foto_profil']['tmp_name']) || ($_FILES['foto_profil']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+        return null;
+    }
+    $maxBytes = 2 * 1024 * 1024;
+    if ((int)($_FILES['foto_profil']['size'] ?? 0) > $maxBytes) {
+        return null;
+    }
+    $ext = strtolower(pathinfo((string)($_FILES['foto_profil']['name'] ?? ''), PATHINFO_EXTENSION));
+    $allowed = ['jpg', 'jpeg', 'png', 'webp'];
+    if (!in_array($ext, $allowed, true)) {
+        return null;
+    }
+    if (!is_dir(UPLOAD_PROFIL_DIR)) {
+        mkdir(UPLOAD_PROFIL_DIR, 0775, true);
+    }
+    $filename = 'avatar_' . $tgId . '_' . substr(bin2hex(random_bytes(4)), 0, 8) . '.' . $ext;
+    $dest = UPLOAD_PROFIL_DIR . DIRECTORY_SEPARATOR . $filename;
+    if (move_uploaded_file($_FILES['foto_profil']['tmp_name'], $dest)) {
+        return $filename;
+    }
+    return null;
+}
+
 switch ($action) {
     case 'create_anggota':
         $tgId = (int)($_POST['telegram_user_id'] ?? 0);
@@ -43,9 +71,10 @@ switch ($action) {
 
         try {
             $pdo->beginTransaction();
+            $uploadedPhoto = handle_profile_photo_upload($tgId);
             $stmt = $pdo->prepare(
-                'INSERT INTO anggota (telegram_user_id, username_telegram, nama_lengkap, nim, prodi, semester, posisi, is_kapten, role)
-                 VALUES (:tgid, :tguser, :nama, :nim, :prodi, :sem, :pos, :kap, :role)'
+                'INSERT INTO anggota (telegram_user_id, username_telegram, nama_lengkap, nim, prodi, semester, posisi, is_kapten, role, foto_profil)
+                 VALUES (:tgid, :tguser, :nama, :nim, :prodi, :sem, :pos, :kap, :role, :foto)'
             );
             $stmt->execute([
                 'tgid'   => $tgId,
@@ -57,6 +86,7 @@ switch ($action) {
                 'pos'    => $posisi,
                 'kap'    => $isKapten,
                 'role'   => $role,
+                'foto'   => $uploadedPhoto,
             ]);
 
             if ($createLogin && $loginUsername !== '') {
@@ -101,23 +131,46 @@ switch ($action) {
         }
 
         try {
-            $stmt = $pdo->prepare(
-                'UPDATE anggota
-                 SET username_telegram = :tguser, nama_lengkap = :nama, nim = :nim,
-                     prodi = :prodi, semester = :sem, posisi = :pos, is_kapten = :kap, role = :role
-                 WHERE telegram_user_id = :tgid'
-            );
-            $stmt->execute([
-                'tguser' => $tgUser,
-                'nama'   => $nama,
-                'nim'    => $nim,
-                'prodi'  => $prodi,
-                'sem'    => $semester,
-                'pos'    => $posisi,
-                'kap'    => $isKapten,
-                'role'   => $role,
-                'tgid'   => $tgId,
-            ]);
+            $uploadedPhoto = handle_profile_photo_upload($tgId);
+            if ($uploadedPhoto !== null) {
+                $stmt = $pdo->prepare(
+                    'UPDATE anggota
+                     SET username_telegram = :tguser, nama_lengkap = :nama, nim = :nim,
+                         prodi = :prodi, semester = :sem, posisi = :pos, is_kapten = :kap, role = :role, foto_profil = :foto
+                     WHERE telegram_user_id = :tgid'
+                );
+                $params = [
+                    'tguser' => $tgUser,
+                    'nama'   => $nama,
+                    'nim'    => $nim,
+                    'prodi'  => $prodi,
+                    'sem'    => $semester,
+                    'pos'    => $posisi,
+                    'kap'    => $isKapten,
+                    'role'   => $role,
+                    'foto'   => $uploadedPhoto,
+                    'tgid'   => $tgId,
+                ];
+            } else {
+                $stmt = $pdo->prepare(
+                    'UPDATE anggota
+                     SET username_telegram = :tguser, nama_lengkap = :nama, nim = :nim,
+                         prodi = :prodi, semester = :sem, posisi = :pos, is_kapten = :kap, role = :role
+                     WHERE telegram_user_id = :tgid'
+                );
+                $params = [
+                    'tguser' => $tgUser,
+                    'nama'   => $nama,
+                    'nim'    => $nim,
+                    'prodi'  => $prodi,
+                    'sem'    => $semester,
+                    'pos'    => $posisi,
+                    'kap'    => $isKapten,
+                    'role'   => $role,
+                    'tgid'   => $tgId,
+                ];
+            }
+            $stmt->execute($params);
 
             // Sinkronkan nama & role ke users jika terhubung
             $uUpd = $pdo->prepare('UPDATE users SET nama_tampilan = :nama, role = :role WHERE telegram_user_id = :tgid');

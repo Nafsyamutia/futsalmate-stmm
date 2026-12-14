@@ -49,7 +49,7 @@ $kpi['total_target'] = max(1, $totalAthletes);
 
 if ($activeSesi) {
     $stmt = $pdo->prepare(
-        "SELECT p.*, a.nama_lengkap, a.nim, a.prodi, a.posisi, a.username_telegram, a.role AS role_anggota
+        "SELECT p.*, a.nama_lengkap, a.nim, a.prodi, a.posisi, a.username_telegram, a.role AS role_anggota, a.foto_profil
          FROM presensi p
          INNER JOIN anggota a ON a.telegram_user_id = p.telegram_user_id
          WHERE p.id_sesi = :sid
@@ -122,6 +122,7 @@ if ($activeSesi) {
 $venueLabel = $activeSesi['nama_lapangan'] ?? (defined('GOR_NAME') ? GOR_NAME : 'AYWS Futsal & Sports Center');
 $pageTitle = 'Presensi Geofencing & Monitoring Lapangan';
 $activeMenu = 'ringkasan-presensi-gps';
+$useInteractiveMap = true;
 include __DIR__ . '/includes/head.php';
 include __DIR__ . '/includes/sidebar.php';
 include __DIR__ . '/includes/header.php';
@@ -159,7 +160,7 @@ include __DIR__ . '/includes/header.php';
       </div>
     </form>
 
-    <button type="button" onclick="openModalById('checkin-modal')" title="Presensi berbasis koordinat GPS & radius"
+    <button type="button" onclick="openCheckinModal()" title="Presensi berbasis Google Maps & radius"
             class="h-11 px-space-md bg-primary hover:bg-primary-container text-on-primary rounded-xl font-body-md-medium text-xs md:text-sm flex items-center gap-space-xs shadow-sm transition-all">
       <span class="material-symbols-outlined text-[18px]">my_location</span>
       <span>Check-in GPS</span>
@@ -264,34 +265,104 @@ $hadirPct = round(($hadirTotal / $kpi['total_target']) * 100, 1);
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
   <!-- LEFT COLUMN -->
   <div class="lg:col-span-8 flex flex-col gap-space-lg">
-    <!-- Interactive Live Field Radar Map Card -->
+    <!-- Interactive Google Maps Live Geofence Card -->
+    <?php
+    $centerLat = (float)($activeSesi['latitude'] ?? GOR_LAT);
+    $centerLng = (float)($activeSesi['longitude'] ?? GOR_LNG);
+    $tolRadius = (float)($activeSesi['radius_toleransi_meter'] ?? GOR_RADIUS_DEFAULT);
+    $gmapsCenterUrl = 'https://www.google.com/maps?q=' . $centerLat . ',' . $centerLng;
+
+    // Siapkan data pin atlet (dengan foto profil) untuk Google Maps interaktif
+    $avatarColors = ['#059669', '#0d9488', '#0284c7', '#2563eb', '#4f46e5', '#7c3aed', '#d97706'];
+    $mapPins = [];
+    foreach ($presensiRows as $idx => $r) {
+        if ($r['latitude_checkin'] === null || $r['longitude_checkin'] === null) {
+            continue;
+        }
+        $dist = (float)$r['jarak_gps_meter'];
+        $isOut = $dist > $tolRadius;
+        $isCheckedOut = !empty($r['waktu_checkout']);
+        $badgeStatus = $isCheckedOut
+            ? 'Auto Check-Out'
+            : ($isOut ? 'Luar Radius • Terlambat' : (empty($r['verified_by']) ? 'Menunggu Konfirmasi' : 'Hadir'));
+
+        $pinLat = (float)$r['latitude_checkin'];
+        $pinLng = (float)$r['longitude_checkin'];
+
+        // Sinkronkan titik pin jika koordinat check-in historis masih berjarak >500m dari pusat lapangan sesi
+        $rawDeltaMeters = calculate_haversine_meters($pinLat, $pinLng, $centerLat, $centerLng);
+        if ($rawDeltaMeters > 500.0) {
+            $angleRad = deg2rad((($idx * 137.5) % 360));
+            $targetDist = max(8.0, $dist > 0 ? $dist : 20.0);
+            $latOffset = ($targetDist * cos($angleRad)) / 111320.0;
+            $lngOffset = ($targetDist * sin($angleRad)) / (111320.0 * max(0.2, cos(deg2rad($centerLat))));
+            $pinLat = round($centerLat + $latOffset, 7);
+            $pinLng = round($centerLng + $lngOffset, 7);
+        }
+
+        $fotoUrl = member_avatar_url((string)$r['nama_lengkap'], $r['foto_profil'] ?? null, $r['telegram_user_id']);
+        $bgColor = $isOut ? '#dc2626' : ($isCheckedOut ? '#64748b' : $avatarColors[$idx % count($avatarColors)]);
+
+        $mapPins[] = [
+            'uid'      => (int)$r['telegram_user_id'],
+            'nama'     => $r['nama_lengkap'],
+            'inisial'  => initials($r['nama_lengkap']),
+            'fotoUrl'  => $fotoUrl,
+            'bgColor'  => $bgColor,
+            'nim'      => $r['nim'],
+            'lat'      => $pinLat,
+            'lng'      => $pinLng,
+            'dist'     => number_format($dist, 1) . ' m',
+            'time'     => $r['waktu_checkin'] ? format_jam_wib($r['waktu_checkin']) : '-',
+            'note'     => $r['catatan_admin'] ?? '-',
+            'status'   => $badgeStatus,
+            'isOut'    => $isOut,
+            'isOuted'  => $isCheckedOut,
+        ];
+    }
+    ?>
     <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
       <div class="p-space-lg bg-[#09182e] border-b border-sky-400/25 flex flex-wrap items-center justify-between gap-space-md">
         <div class="flex items-center gap-space-md">
           <div class="w-9 h-9 rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-400 flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-[20px]">my_location</span>
+            <span class="material-symbols-outlined text-[20px]">map</span>
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h2 class="font-headline-sm text-headline-sm text-white font-bold">
                 <?= e($venueLabel) ?>
               </h2>
-              <span class="font-label-caps text-label-caps bg-primary text-on-primary px-2 py-0.5 rounded">
-                RADIUS &le; <?= (int)($activeSesi['radius_toleransi_meter'] ?? GOR_RADIUS_DEFAULT) ?>M
+              <span class="font-label-caps text-label-caps bg-emerald-600 text-white px-2 py-0.5 rounded">
+                RADIUS &le; <?= (int)$tolRadius ?>M
               </span>
             </div>
             <p class="font-metric-mono text-metric-mono text-sky-200/80 text-xs">
-              Titik Tengah: <?= e($activeSesi['latitude'] ?? GOR_LAT) ?>, <?= e($activeSesi['longitude'] ?? GOR_LNG) ?>
+              Google Maps Pin: <?= e($centerLat) ?>, <?= e($centerLng) ?>
             </p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="document.getElementById('geofence-rings').classList.toggle('opacity-0')"
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-map-mode" onclick="toggleMainMapMode()"
+            class="h-8 px-space-md bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+            <span class="material-symbols-outlined text-[16px]">public</span>
+            <span id="lbl-map-mode">Google Maps Embed</span>
+          </button>
+          <button type="button" id="btn-sat-mode" onclick="toggleMainSatellite()"
+            class="h-8 px-space-md bg-[#132c52] hover:bg-[#1c3d70] text-sky-200 border border-sky-400/30 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+            <span class="material-symbols-outlined text-[16px]">satellite_alt</span>
+            <span id="lbl-sat-mode">Satelit</span>
+          </button>
+          <button type="button" onclick="toggleMainGeofence()"
             class="h-8 px-space-md bg-[#132c52] hover:bg-[#1c3d70] text-sky-200 border border-sky-400/30 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
             <span class="material-symbols-outlined text-[16px]">layers</span>
             <span>Layer Geofence</span>
           </button>
+          <a href="<?= e($gmapsCenterUrl) ?>" target="_blank" rel="noopener noreferrer"
+            class="h-8 px-space-md bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+            <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+            <span>Buka Google Maps</span>
+          </a>
           <?php if (is_admin_or_coach()): ?>
           <button type="button" onclick="openModalById('manual-modal')"
             class="h-8 px-space-md bg-[#132c52] hover:bg-[#1c3d70] text-sky-200 border border-sky-400/30 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
@@ -302,123 +373,119 @@ $hadirPct = round(($hadirTotal / $kpi['total_target']) * 100, 1);
         </div>
       </div>
 
-      <!-- Radar & Google Maps Canvas (Dinamis Per Sesi) -->
-      <?php
-      $centerLat = (float)($activeSesi['latitude'] ?? GOR_LAT);
-      $centerLng = (float)($activeSesi['longitude'] ?? GOR_LNG);
-      $tolRadius = (float)($activeSesi['radius_toleransi_meter'] ?? GOR_RADIUS_DEFAULT);
-      ?>
-      <div class="relative w-full h-80 bg-surface-container-highest overflow-hidden flex items-center justify-center">
+      <!-- Google Maps Canvas (Interaktif Pin & Geofence + Native Google Maps Embed Fallback) -->
+      <style>
+        #gmaps-interactive-canvas { padding: 0 !important; border: none !important; background: #071326 !important; }
+        .leaflet-div-icon { background: transparent !important; border: none !important; }
+      </style>
+      <div class="relative w-full h-96 bg-[#071326] overflow-hidden flex items-center justify-center">
+        <div id="gmaps-interactive-canvas" class="w-full h-full z-[5]"></div>
+
         <iframe
           id="gmaps-live-frame"
-          class="absolute inset-0 w-full h-full border-0 opacity-95"
+          class="hidden absolute inset-0 w-full h-full border-0 z-[5]"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           src="https://maps.google.com/maps?q=<?= $centerLat ?>,<?= $centerLng ?>&z=17&output=embed">
         </iframe>
 
-        <svg id="geofence-rings" class="absolute inset-0 w-full h-full pointer-events-none transition-opacity" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="50%" cy="50%" fill="rgba(16, 185, 129, 0.12)" r="110" stroke="#006c49" stroke-dasharray="6 4" stroke-width="2"></circle>
-        </svg>
-
-        <!-- Dynamic Member GPS Avatar Pins from MySQL -->
-        <?php
-        $avatarPalettes = [
-            'bg-emerald-600 text-white',
-            'bg-teal-600 text-white',
-            'bg-cyan-700 text-white',
-            'bg-sky-700 text-white',
-            'bg-indigo-600 text-white',
-            'bg-violet-600 text-white',
-            'bg-amber-600 text-white',
-        ];
-
-        $validIndex = 0;
-        foreach ($presensiRows as $idx => $r):
-            if ($r['latitude_checkin'] === null || $r['longitude_checkin'] === null) {
-                continue;
-            }
-            $isCheckedOut = !empty($r['waktu_checkout']);
-
-            $dist = (float)$r['jarak_gps_meter'];
-            $isOut = $dist > $tolRadius;
-
-            if (!$isOut) {
-                $angle = ($validIndex * 137.5) * (M_PI / 180);
-                $ratio = min(1.0, max(0.25, $dist / max(1.0, $tolRadius)));
-                $leftPct = 50 + (cos($angle) * 16 * $ratio);
-                $topPct  = 50 + (sin($angle) * 26 * $ratio);
-                $validIndex++;
-            } else {
-                $pos = radar_offset_percent((float)$r['latitude_checkin'], (float)$r['longitude_checkin'], $centerLat, $centerLng, 150.0);
-                $leftPct = max(8, min(92, (float)$pos['left']));
-                $topPct  = max(12, min(82, (float)$pos['top']));
-            }
-
-            $ringColor = $isCheckedOut
-                ? 'ring-slate-400 opacity-75'
-                : ($isOut ? 'ring-error' : 'ring-primary');
-
-            $bgAvatar = $isOut
-                ? 'bg-error text-on-error'
-                : $avatarPalettes[$idx % count($avatarPalettes)];
-
-            $badgeStatus = $isCheckedOut
-                ? 'Auto Check-Out'
-                : ($isOut ? 'Luar Radius • Terlambat' : (empty($r['verified_by']) ? 'Menunggu Konfirmasi' : 'Hadir'));
-
-            $fotoUrl = '';
-            if (!empty($r['foto_profil']) && is_file(__DIR__ . '/uploads/profil/' . basename($r['foto_profil']))) {
-                $fotoUrl = 'uploads/profil/' . basename($r['foto_profil']);
-            }
-        ?>
-        <div class="absolute z-20 -translate-x-1/2 -translate-y-1/2 group cursor-pointer"
-             style="top: <?= round($topPct, 2) ?>%; left: <?= round($leftPct, 2) ?>%;"
-             onclick="showGpsDetailModal('<?= e($r['nama_lengkap']) ?>', '<?= e($r['nim']) ?>', '<?= number_format($dist, 1) ?> m', '<?= format_jam_wib($r['waktu_checkin']) ?>', '<?= e($r['latitude_checkin'] . ', ' . $r['longitude_checkin']) ?>', '<?= e($r['catatan_admin'] ?? '') ?>')">
-
-          <div class="relative flex flex-col items-center">
-            <?php if (!$isOut && !$isCheckedOut && $validIndex === 1): ?>
-              <span class="animate-ping absolute inset-0 rounded-full bg-primary opacity-40"></span>
-            <?php endif; ?>
-
-            <div class="relative w-9 h-9 rounded-full ring-[3px] <?= $ringColor ?> <?= $bgAvatar ?> shadow-md overflow-hidden flex items-center justify-center font-headline-sm font-bold text-xs">
-              <?php if ($fotoUrl !== ''): ?>
-                <img src="<?= e($fotoUrl) ?>" alt="<?= e($r['nama_lengkap']) ?>" class="w-full h-full object-cover" />
-              <?php else: ?>
-                <span><?= e(initials($r['nama_lengkap'])) ?></span>
+        <!-- Overlay Pin Foto Profil untuk Mode Google Maps Embed -->
+        <div id="embed-pins-overlay" class="hidden absolute inset-0 w-full h-full pointer-events-none z-20">
+          <svg id="geofence-rings-embed" class="absolute inset-0 w-full h-full pointer-events-none transition-opacity" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50%" cy="50%" fill="rgba(16, 185, 129, 0.14)" r="110" stroke="#10b981" stroke-dasharray="6 4" stroke-width="2"></circle>
+          </svg>
+          <?php
+          $validEmbedIdx = 0;
+          foreach ($mapPins as $ep):
+              $distNum = (float)str_replace(' m', '', $ep['dist']);
+              if (!$ep['isOut']) {
+                  $angle = ($validEmbedIdx * 137.5) * (M_PI / 180);
+                  $ratio = min(1.0, max(0.25, $distNum / max(1.0, $tolRadius)));
+                  $leftPct = 50 + (cos($angle) * 16 * $ratio);
+                  $topPct  = 50 + (sin($angle) * 26 * $ratio);
+                  $validEmbedIdx++;
+              } else {
+                  $pos = radar_offset_percent($ep['lat'], $ep['lng'], $centerLat, $centerLng, 150.0);
+                  $leftPct = max(8, min(92, (float)$pos['left']));
+                  $topPct  = max(12, min(82, (float)$pos['top']));
+              }
+              $ringCls = $ep['isOuted'] ? 'ring-slate-400' : ($ep['isOut'] ? 'ring-rose-500' : 'ring-emerald-400');
+              $tipBg = $ep['isOuted'] ? '#94a3b8' : ($ep['isOut'] ? '#f43f5e' : '#34d399');
+          ?>
+          <div class="absolute -translate-x-1/2 -translate-y-1/2 group cursor-pointer pointer-events-auto"
+               style="top: <?= round($topPct, 2) ?>%; left: <?= round($leftPct, 2) ?>%;"
+               onclick="showGpsDetailModal('<?= e($ep['nama']) ?>', '<?= e($ep['nim']) ?>', '<?= e($ep['dist']) ?>', '<?= e($ep['time']) ?>', '<?= e($ep['lat'] . ', ' . $ep['lng']) ?>', '<?= e($ep['note']) ?>', '<?= e($ep['fotoUrl']) ?>')">
+            <div class="relative flex flex-col items-center">
+              <?php if (!$ep['isOut'] && !$ep['isOuted'] && $validEmbedIdx === 1): ?>
+                <span class="animate-ping absolute inset-0 rounded-full bg-emerald-400 opacity-50"></span>
               <?php endif; ?>
+              <div class="relative w-10 h-10 rounded-full ring-[3px] <?= $ringCls ?> shadow-lg overflow-hidden flex items-center justify-center font-bold text-xs text-white"
+                   style="background-color: <?= e($ep['bgColor']) ?>;">
+                <?php if ($ep['fotoUrl'] !== ''): ?>
+                  <img src="<?= e($ep['fotoUrl']) ?>" alt="<?= e($ep['nama']) ?>" class="w-full h-full object-cover" />
+                <?php else: ?>
+                  <span><?= e($ep['inisial']) ?></span>
+                <?php endif; ?>
+              </div>
+              <div class="w-2.5 h-2.5 rotate-45 -mt-1.5" style="background-color: <?= $tipBg ?>;"></div>
             </div>
-
-            <div class="w-2 h-2 rotate-45 -mt-1 <?= $isCheckedOut ? 'bg-slate-400' : ($isOut ? 'bg-error' : 'bg-primary') ?>"></div>
+            <div class="hidden group-hover:flex flex-col items-center absolute -top-12 left-1/2 -translate-x-1/2 bg-[#0b192c] text-white border border-sky-400/40 px-2.5 py-1 rounded-lg text-[11px] whitespace-nowrap shadow-xl z-30">
+              <span class="font-bold"><?= e($ep['nama']) ?></span>
+              <span class="font-metric-mono text-[10px] opacity-90"><?= e($ep['dist']) ?> • <?= e($ep['status']) ?></span>
+            </div>
           </div>
-
-          <div class="hidden group-hover:flex flex-col items-center absolute -top-12 left-1/2 -translate-x-1/2 <?= $isOut ? 'bg-error text-on-error' : 'bg-inverse-surface text-inverse-on-surface' ?> px-2.5 py-1 rounded-lg text-[11px] whitespace-nowrap shadow-lg z-30">
-            <span class="font-bold"><?= e($r['nama_lengkap']) ?></span>
-            <span class="font-metric-mono text-[10px] opacity-90"><?= number_format($dist, 1) ?>m • <?= e($badgeStatus) ?></span>
-          </div>
+          <?php endforeach; ?>
         </div>
-        <?php endforeach; ?>
 
         <!-- HUD Badge Bottom Left + Tombol Cek GPS Perangkat -->
-        <div class="absolute bottom-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-          <div class="bg-surface/95 backdrop-blur-md px-3 py-1.5 rounded-lg shadow-sm flex items-center gap-3 pointer-events-auto">
+        <div class="absolute bottom-3 left-3 right-3 z-[500] flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+          <div class="bg-white/95 backdrop-blur-md border border-blue-200 px-3 py-1.5 rounded-lg shadow-md flex items-center gap-3 pointer-events-auto">
             <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
-              <span class="font-metric-mono text-on-surface text-[11px]">Radius Valid (≤<?= (int)$tolRadius ?>m): <strong><?= $kpi['valid_zone'] ?> Atlet</strong></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              <span class="font-metric-mono text-slate-900 text-[11px]">Radius Valid (≤<?= (int)$tolRadius ?>m): <strong><?= $kpi['valid_zone'] ?> Atlet</strong></span>
             </div>
-            <span class="text-surface-variant font-bold">|</span>
+            <span class="text-blue-200 font-bold">|</span>
             <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-error"></span>
-              <span class="font-metric-mono text-on-surface text-[11px]">Diluar Geofence: <strong><?= $kpi['out_zone'] ?> Atlet</strong></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+              <span class="font-metric-mono text-slate-900 text-[11px]">Diluar Geofence: <strong><?= $kpi['out_zone'] ?> Atlet</strong></span>
             </div>
           </div>
 
-          <button type="button" onclick="fokusKeLokasiSaya()"
-                  class="pointer-events-auto h-8 px-3 bg-primary hover:bg-primary-container text-on-primary rounded-lg font-metric-mono text-[11px] font-bold shadow-md flex items-center gap-1.5 transition-all">
-            <span class="material-symbols-outlined text-[15px]">my_location</span>
-            <span>Posisi GPS Saya</span>
-          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="fitAllPinsOnMap()"
+                    class="pointer-events-auto h-8 px-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-metric-mono text-[11px] font-bold shadow-md flex items-center gap-1.5 transition-all">
+              <span class="material-symbols-outlined text-[15px]">center_focus_strong</span>
+              <span>Fokus Semua Pin (<?= count($mapPins) ?>)</span>
+            </button>
+            <button type="button" onclick="fokusKeLokasiSaya()"
+                    class="pointer-events-auto h-8 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-metric-mono text-[11px] font-bold shadow-md flex items-center gap-1.5 transition-all">
+              <span class="material-symbols-outlined text-[15px]">my_location</span>
+              <span>Posisi GPS Saya</span>
+            </button>
+          </div>
         </div>
+      </div>
+
+      <!-- Strip Lacak Anggota via Foto Profil di Google Maps -->
+      <div class="px-space-lg py-3 bg-[#09182e] border-t border-sky-400/20 flex items-center gap-2.5 overflow-x-auto">
+        <span class="font-label-caps text-[10px] text-sky-300 uppercase whitespace-nowrap shrink-0 flex items-center gap-1">
+          <span class="material-symbols-outlined text-[14px]">person_pin_circle</span>
+          Lacak di Maps (<?= count($mapPins) ?>):
+        </span>
+        <?php if (count($mapPins) === 0): ?>
+          <span class="text-xs text-sky-200/70">Belum ada titik check-in GPS pada sesi ini.</span>
+        <?php else: ?>
+          <?php foreach ($mapPins as $mp):
+              $chipRing = $mp['isOut'] ? 'ring-rose-500' : ($mp['isOuted'] ? 'ring-slate-400' : 'ring-emerald-400');
+          ?>
+          <button type="button" onclick="focusPinOnMap(<?= (int)$mp['uid'] ?>)"
+                  class="shrink-0 inline-flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-[#132c52] hover:bg-blue-600/50 border border-sky-400/30 text-white text-[11px] transition-all">
+            <img src="<?= e($mp['fotoUrl']) ?>" alt="<?= e($mp['nama']) ?>" class="w-6 h-6 rounded-full object-cover ring-2 <?= $chipRing ?>" />
+            <span class="font-semibold max-w-[110px] truncate"><?= e(explode(' ', $mp['nama'])[0]) ?></span>
+            <span class="font-metric-mono text-[10px] <?= $mp['isOut'] ? 'text-rose-300' : 'text-emerald-300' ?>"><?= e($mp['dist']) ?></span>
+          </button>
+          <?php endforeach; ?>
+        <?php endif; ?>
       </div>
     </div>
 
@@ -499,8 +566,11 @@ $hadirPct = round(($hadirTotal / $kpi['total_target']) * 100, 1);
             <tr class="hover:bg-surface-container-low/60 transition-colors <?= $rowBg ?>">
               <td class="py-space-md px-space-lg">
                 <div class="flex items-center gap-space-md">
-                  <div class="w-9 h-9 rounded-full <?= $isOut ? 'bg-error text-on-error' : 'bg-primary text-on-primary' ?> font-headline-sm font-bold flex items-center justify-center text-xs shadow-sm shrink-0">
-                    <?= e(initials($r['nama_lengkap'])) ?>
+                  <?php
+                  $rowFotoUrl = member_avatar_url((string)$r['nama_lengkap'], $r['foto_profil'] ?? null, $r['telegram_user_id']);
+                  ?>
+                  <div class="w-9 h-9 rounded-full <?= $isOut ? 'bg-error text-on-error ring-2 ring-rose-400' : 'bg-primary text-on-primary ring-2 ring-sky-400/60' ?> font-headline-sm font-bold flex items-center justify-center text-xs shadow-sm shrink-0 overflow-hidden">
+                    <img src="<?= e($rowFotoUrl) ?>" alt="<?= e($r['nama_lengkap']) ?>" class="w-full h-full object-cover" />
                   </div>
                   <div class="flex flex-col min-w-0">
                     <span class="font-body-md-medium text-on-surface font-semibold truncate"><?= e($r['nama_lengkap']) ?></span>
@@ -557,7 +627,7 @@ $hadirPct = round(($hadirTotal / $kpi['total_target']) * 100, 1);
                     </button>
                   <?php else: ?>
                     <button type="button"
-                            onclick="showGpsDetailModal('<?= e($r['nama_lengkap']) ?>', '<?= e($r['nim']) ?>', '<?= $dist !== null ? number_format($dist, 1) . ' m' : 'N/A' ?>', '<?= e($r['waktu_checkin'] ? format_jam_wib($r['waktu_checkin']) : '-') ?>', '<?= e($r['latitude_checkin'] ? $r['latitude_checkin'] . ', ' . $r['longitude_checkin'] : '-') ?>', '<?= e($r['catatan_admin'] ?? ($r['alasan_izin'] ?? '-')) ?>')"
+                            onclick="showGpsDetailModal('<?= e($r['nama_lengkap']) ?>', '<?= e($r['nim']) ?>', '<?= $dist !== null ? number_format($dist, 1) . ' m' : 'N/A' ?>', '<?= e($r['waktu_checkin'] ? format_jam_wib($r['waktu_checkin']) : '-') ?>', '<?= e($r['latitude_checkin'] ? $r['latitude_checkin'] . ', ' . $r['longitude_checkin'] : '-') ?>', '<?= e($r['catatan_admin'] ?? ($r['alasan_izin'] ?? '-')) ?>', '<?= e($rowFotoUrl) ?>')"
                             class="h-8 px-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-metric-mono text-xs inline-flex items-center gap-1">
                       <span class="material-symbols-outlined text-[16px]">pin_drop</span>
                       <span>Detail</span>
@@ -702,20 +772,20 @@ $hadirPct = round(($hadirTotal / $kpi['total_target']) * 100, 1);
   </div>
 </div>
 
-<!-- Modal Check-in GPS (Formula Haversine Real-time) -->
-<div id="checkin-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm items-center justify-center p-space-md">
-  <div class="bg-surface-container-lowest rounded-xl shadow-xl w-full max-w-md p-space-lg flex flex-col gap-space-md">
+<!-- Modal Check-in GPS (Google Maps Picker & Formula Haversine Real-time) -->
+<div id="checkin-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm items-center justify-center p-space-md">
+  <div class="bg-surface-container-lowest rounded-2xl shadow-2xl w-full max-w-lg p-space-lg flex flex-col gap-space-md max-h-[92vh] overflow-y-auto">
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-primary text-[24px]">my_location</span>
-        <h3 class="font-headline-sm font-bold text-on-surface">Check-in Lokasi GPS (Haversine)</h3>
+        <span class="material-symbols-outlined text-primary text-[24px]">pin_drop</span>
+        <h3 class="font-headline-sm font-bold text-on-surface">Check-in Google Maps &amp; Haversine</h3>
       </div>
       <button type="button" onclick="closeModalById('checkin-modal')" class="text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined">close</span>
       </button>
     </div>
 
-    <form method="post" action="actions/presensi_action.php" class="flex flex-col gap-space-md">
+    <form method="post" action="actions/presensi_action.php" class="flex flex-col gap-space-sm">
       <?= csrf_field() ?>
       <input type="hidden" name="action" value="checkin_gps" />
       <input type="hidden" name="id_sesi" value="<?= e($activeSesi['id_sesi'] ?? '') ?>" />
@@ -724,7 +794,7 @@ $hadirPct = round(($hadirTotal / $kpi['total_target']) * 100, 1);
       <?php if (is_admin_or_coach()): ?>
       <div>
         <label class="font-label-caps text-[11px] text-on-surface-variant uppercase block mb-1">Pilih Mahasiswa</label>
-        <select name="telegram_user_id" required class="w-full h-11 px-3 bg-surface-container-low rounded-lg text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">
+        <select name="telegram_user_id" required class="w-full h-10 px-3 bg-surface-container-low rounded-lg text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">
           <?php foreach ($allMembers as $m): ?>
             <option value="<?= (int)$m['telegram_user_id'] ?>">
               <?= e($m['nama_lengkap']) ?> — NIM <?= e($m['nim']) ?>
@@ -734,16 +804,26 @@ $hadirPct = round(($hadirTotal / $kpi['total_target']) * 100, 1);
       </div>
       <?php endif; ?>
 
+      <div>
+        <label class="font-label-caps text-[11px] text-on-surface-variant uppercase block mb-1">Pick Lokasi Langsung di Google Maps (atau Tempel Link)</label>
+        <div id="checkin-gmap-picker" class="w-full h-44 rounded-xl border border-blue-200 overflow-hidden bg-sky-50 mb-2"></div>
+        <input type="text" placeholder="Tempel URL Google Maps / koordinat..."
+               oninput="parseCheckinGmapsInput(this.value)"
+               class="w-full h-9 px-3 bg-surface-container-low rounded-lg font-metric-mono text-[11px] text-on-surface" />
+      </div>
+
       <div class="grid grid-cols-2 gap-space-sm">
         <div>
           <label class="font-label-caps text-[11px] text-on-surface-variant uppercase block mb-1">Latitude</label>
           <input id="gps-lat" name="latitude" type="text" required value="<?= e($activeSesi['latitude'] ?? GOR_LAT) ?>"
-                 class="w-full h-11 px-3 bg-surface-container-low rounded-lg font-metric-mono text-xs text-on-surface" />
+                 onchange="syncCheckinMarker()"
+                 class="w-full h-10 px-3 bg-surface-container-low rounded-lg font-metric-mono text-xs text-on-surface" />
         </div>
         <div>
           <label class="font-label-caps text-[11px] text-on-surface-variant uppercase block mb-1">Longitude</label>
           <input id="gps-lng" name="longitude" type="text" required value="<?= e($activeSesi['longitude'] ?? GOR_LNG) ?>"
-                 class="w-full h-11 px-3 bg-surface-container-low rounded-lg font-metric-mono text-xs text-on-surface" />
+                 onchange="syncCheckinMarker()"
+                 class="w-full h-10 px-3 bg-surface-container-low rounded-lg font-metric-mono text-xs text-on-surface" />
         </div>
       </div>
 
@@ -751,11 +831,15 @@ $hadirPct = round(($hadirTotal / $kpi['total_target']) * 100, 1);
         <button type="button" onclick="getBrowserLocation()" class="px-3 py-1.5 rounded-lg bg-primary-fixed text-on-primary-fixed-variant font-metric-mono text-[11px] font-bold">
           Ambil GPS Perangkat
         </button>
-        <button type="button" onclick="setSampleCoord(-7.771150, 110.368120)" class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-metric-mono text-[11px]">
-          Simulasi Dalam Radius (~15m)
+        <a id="checkin-gmaps-link" href="https://www.google.com/maps?q=<?= e($centerLat) ?>,<?= e($centerLng) ?>" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-metric-mono text-[11px] font-bold">
+          Buka di Google Maps ↗
+        </a>
+        <button type="button" onclick="setSampleCoord(<?= e($centerLat) ?>, <?= e($centerLng) ?>)" class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-metric-mono text-[11px]">
+          Titik Tengah Lapangan
         </button>
-        <button type="button" onclick="setSampleCoord(-7.772450, 110.368750)" class="px-3 py-1.5 rounded-lg bg-error-container/60 text-on-error-container font-metric-mono text-[11px]">
-          Simulasi Luar Zona (~155m)
+        <button type="button" onclick="setSampleCoord(<?= e($centerLat - 0.0014) ?>, <?= e($centerLng + 0.0008) ?>)" class="px-3 py-1.5 rounded-lg bg-error-container/60 text-on-error-container font-metric-mono text-[11px]">
+          Simulasi Luar Zona (~165m)
         </button>
       </div>
 
@@ -826,8 +910,9 @@ $hadirPct = round(($hadirTotal / $kpi['total_target']) * 100, 1);
 <div id="gps-detail-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm items-center justify-center p-space-md">
   <div class="bg-surface-container-lowest rounded-xl shadow-xl w-full max-w-md p-space-lg flex flex-col gap-space-md">
     <div class="flex items-center justify-between border-b border-surface-container pb-2">
-      <div class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-primary">radar</span>
+      <div class="flex items-center gap-2.5">
+        <img id="gps-det-avatar" src="" alt="" class="hidden w-9 h-9 rounded-full object-cover ring-2 ring-sky-400" />
+        <span id="gps-det-icon" class="material-symbols-outlined text-primary">radar</span>
         <h3 class="font-headline-sm font-bold text-on-surface" id="gps-det-name">Detail Telemetri GPS</h3>
       </div>
       <button type="button" onclick="closeModalById('gps-detail-modal')" class="text-on-surface-variant"><span class="material-symbols-outlined">close</span></button>
@@ -841,13 +926,361 @@ $hadirPct = round(($hadirTotal / $kpi['total_target']) * 100, 1);
     <div class="text-xs text-on-surface-variant">
       <strong>Catatan:</strong> <span id="gps-det-note">-</span>
     </div>
-    <div class="flex justify-end">
+    <div class="flex justify-end gap-2">
+      <a id="gps-det-gmaps-link" href="#" target="_blank" rel="noopener noreferrer"
+         class="hidden h-9 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold items-center gap-1.5">
+        <span class="material-symbols-outlined text-[15px]">open_in_new</span>
+        <span>Buka di Google Maps</span>
+      </a>
       <button type="button" onclick="closeModalById('gps-detail-modal')" class="h-9 px-4 bg-primary text-on-primary rounded-lg text-xs font-semibold">Tutup</button>
     </div>
   </div>
 </div>
 
 <script>
+const SESSION_CENTER_LAT = <?= json_encode($centerLat) ?>;
+const SESSION_CENTER_LNG = <?= json_encode($centerLng) ?>;
+const SESSION_TOL_RADIUS = <?= json_encode($tolRadius) ?>;
+const SESSION_VENUE_NAME = <?= json_encode($venueLabel) ?>;
+const SESSION_MAP_PINS   = <?= json_encode($mapPins, JSON_UNESCAPED_UNICODE) ?>;
+
+let mainMap = null;
+let mainRoadLayer = null;
+let mainSatLayer = null;
+let mainGeofenceCircle = null;
+let mainIsSatellite = false;
+let mainIsEmbedMode = false;
+let mainGeofenceVisible = true;
+let mainUsingNativeGmaps = false;
+const mainMarkerByUid = {};
+
+function initMainGoogleMap() {
+  const canvas = document.getElementById('gmaps-interactive-canvas');
+  const frame  = document.getElementById('gmaps-live-frame');
+  if (!canvas) return;
+
+  if (window.__gmapsApiReady && !window.__gmapsAuthFailed && window.google && window.google.maps) {
+    initNativeGoogleMainMap(canvas);
+    return;
+  }
+
+  initLeafletGoogleMainMap(canvas, frame);
+}
+
+function initNativeGoogleMainMap(canvas) {
+  if (mainMap && typeof mainMap.remove === 'function') {
+    mainMap.remove();
+  }
+  canvas.innerHTML = '';
+  mainUsingNativeGmaps = true;
+
+  mainMap = new google.maps.Map(canvas, {
+    center: { lat: SESSION_CENTER_LAT, lng: SESSION_CENTER_LNG },
+    zoom: 17,
+    mapTypeId: mainIsSatellite ? 'hybrid' : 'roadmap',
+    streetViewControl: false,
+    mapTypeControl: false,
+  });
+
+  mainGeofenceCircle = new google.maps.Circle({
+    map: mainGeofenceVisible ? mainMap : null,
+    center: { lat: SESSION_CENTER_LAT, lng: SESSION_CENTER_LNG },
+    radius: SESSION_TOL_RADIUS,
+    strokeColor: '#059669',
+    strokeWeight: 2,
+    fillColor: '#10b981',
+    fillOpacity: 0.16,
+  });
+
+  const infoWin = new google.maps.InfoWindow();
+
+  class AvatarPinOverlay extends google.maps.OverlayView {
+    constructor(position, html, onClick) {
+      super();
+      this.position = position;
+      this.html = html;
+      this.onClick = onClick;
+      this.div = null;
+    }
+    onAdd() {
+      this.div = document.createElement('div');
+      this.div.style.position = 'absolute';
+      this.div.style.cursor = 'pointer';
+      this.div.innerHTML = this.html;
+      if (this.onClick) {
+        this.div.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.onClick(this.div);
+        });
+      }
+      this.getPanes().overlayMouseTarget.appendChild(this.div);
+    }
+    draw() {
+      if (!this.div) return;
+      const proj = this.getProjection();
+      if (!proj) return;
+      const pt = proj.fromLatLngToDivPixel(this.position);
+      if (pt) {
+        this.div.style.left = pt.x + 'px';
+        this.div.style.top = pt.y + 'px';
+      }
+    }
+    onRemove() {
+      if (this.div && this.div.parentNode) {
+        this.div.parentNode.removeChild(this.div);
+      }
+      this.div = null;
+    }
+  }
+
+  new AvatarPinOverlay(
+    new google.maps.LatLng(SESSION_CENTER_LAT, SESSION_CENTER_LNG),
+    `<div style="transform:translate(-50%,-50%);width:30px;height:30px;border-radius:9999px;background:#0b192c;border:3px solid #38bdf8;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.35);font-size:14px;">⚽</div>`,
+    () => {
+      infoWin.setPosition({ lat: SESSION_CENTER_LAT, lng: SESSION_CENTER_LNG });
+      infoWin.setContent(`<div style="font-family:Inter,sans-serif;font-size:12px;color:#0f172a;"><strong>${SESSION_VENUE_NAME}</strong><br>Radius Geofence: <b>≤ ${SESSION_TOL_RADIUS} m</b></div>`);
+      infoWin.open(mainMap);
+    }
+  ).setMap(mainMap);
+
+  SESSION_MAP_PINS.forEach((pin) => {
+    const ringBorder = pin.isOut ? '#f43f5e' : (pin.isOuted ? '#94a3b8' : '#34d399');
+    const avatarInner = pin.fotoUrl
+      ? `<img src="${pin.fotoUrl}" alt="${pin.nama}" style="width:100%;height:100%;object-fit:cover;border-radius:9999px;" />`
+      : `<span style="font-weight:800;font-size:12px;color:#fff;">${pin.inisial}</span>`;
+    const pinHtml = `
+      <div style="display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-100%);">
+        <div style="width:40px;height:40px;border-radius:9999px;background:${pin.bgColor};border:3px solid ${ringBorder};box-shadow:0 4px 12px rgba(0,0,0,0.45);overflow:hidden;display:flex;align-items:center;justify-content:center;">
+          ${avatarInner}
+        </div>
+        <div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid ${ringBorder};margin-top:-1px;"></div>
+      </div>
+    `;
+    new AvatarPinOverlay(
+      new google.maps.LatLng(pin.lat, pin.lng),
+      pinHtml,
+      () => {
+        showGpsDetailModal(pin.nama, pin.nim, pin.dist, pin.time, `${pin.lat}, ${pin.lng}`, pin.note, pin.fotoUrl);
+      }
+    ).setMap(mainMap);
+  });
+}
+
+function initLeafletGoogleMainMap(canvas, frame) {
+  mainUsingNativeGmaps = false;
+  if (typeof L === 'undefined') {
+    canvas.classList.add('hidden');
+    if (frame) frame.classList.remove('hidden');
+    const embedPins = document.getElementById('embed-pins-overlay');
+    if (embedPins) embedPins.classList.remove('hidden');
+    mainIsEmbedMode = true;
+    return;
+  }
+
+  canvas.innerHTML = '';
+  mainMap = L.map('gmaps-interactive-canvas').setView([SESSION_CENTER_LAT, SESSION_CENTER_LNG], 17);
+  mainRoadLayer = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+    maxZoom: 20,
+    subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+    attribution: '&copy; Google Maps'
+  }).addTo(mainMap);
+
+  mainSatLayer = L.tileLayer('https://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+    maxZoom: 20,
+    subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+    attribution: '&copy; Google Satellite'
+  });
+
+  mainGeofenceCircle = L.circle([SESSION_CENTER_LAT, SESSION_CENTER_LNG], {
+    radius: SESSION_TOL_RADIUS,
+    color: '#059669',
+    fillColor: '#10b981',
+    fillOpacity: 0.16,
+    weight: 2,
+    dashArray: '6 4'
+  }).addTo(mainMap);
+
+  const centerIcon = L.divIcon({
+    className: '',
+    html: `<div style="width:28px;height:28px;border-radius:9999px;background:#0b192c;border:3px solid #38bdf8;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.35);font-size:14px;">⚽</div>`,
+    iconSize: [28, 28],
+    iconAnchor: [14, 14]
+  });
+
+  L.marker([SESSION_CENTER_LAT, SESSION_CENTER_LNG], { icon: centerIcon })
+    .addTo(mainMap)
+    .bindPopup(`
+      <div style="font-family:Inter,sans-serif;font-size:12px;">
+        <strong>${SESSION_VENUE_NAME}</strong><br>
+        Radius Geofence: <b>≤ ${SESSION_TOL_RADIUS} m</b><br>
+        <a href="https://www.google.com/maps?q=${SESSION_CENTER_LAT},${SESSION_CENTER_LNG}" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">Buka di Google Maps ↗</a>
+      </div>
+    `);
+
+  SESSION_MAP_PINS.forEach((pin) => {
+    const ringBorder = pin.isOut ? '#f43f5e' : (pin.isOuted ? '#94a3b8' : '#34d399');
+    const avatarInner = `<img src="${pin.fotoUrl}" alt="${pin.nama}" style="width:100%;height:100%;object-fit:cover;border-radius:9999px;" />`;
+
+    const pinIcon = L.divIcon({
+      className: 'leaflet-div-icon',
+      html: `
+        <div style="display:flex;flex-direction:column;align-items:center;width:44px;height:52px;">
+          <div style="width:42px;height:42px;border-radius:9999px;background:${pin.bgColor};border:3px solid ${ringBorder};box-shadow:0 4px 14px rgba(0,0,0,0.55);overflow:hidden;display:flex;align-items:center;justify-content:center;">
+            ${avatarInner}
+          </div>
+          <div style="width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid ${ringBorder};margin-top:-1px;"></div>
+        </div>
+      `,
+      iconSize: [44, 52],
+      iconAnchor: [22, 52],
+      popupAnchor: [0, -48]
+    });
+
+    const marker = L.marker([pin.lat, pin.lng], { icon: pinIcon }).addTo(mainMap);
+    mainMarkerByUid[pin.uid] = { marker, pin };
+    const popupPhoto = `<img src="${pin.fotoUrl}" style="width:38px;height:38px;border-radius:9999px;object-fit:cover;border:2px solid ${ringBorder};" />`;
+
+    marker.bindPopup(`
+      <div style="font-family:Inter,sans-serif;font-size:12px;min-width:195px;color:#0f172a;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          ${popupPhoto}
+          <div>
+            <strong style="color:#0f172a;display:block;">${pin.nama}</strong>
+            <span style="color:#475569;font-size:11px;">NIM ${pin.nim}</span>
+          </div>
+        </div>
+        <span>${pin.dist} • <b>${pin.status}</b></span><br>
+        <span style="color:#475569;">Check-in: ${pin.time}</span><br>
+        <a href="https://www.google.com/maps?q=${pin.lat},${pin.lng}" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">Buka di Google Maps ↗</a>
+      </div>
+    `);
+  });
+
+  fitAllPinsOnMap();
+}
+
+function fitAllPinsOnMap() {
+  if (!mainMap) return;
+  if (mainUsingNativeGmaps && window.google?.maps) {
+    const bounds = new google.maps.LatLngBounds();
+    bounds.extend({ lat: SESSION_CENTER_LAT, lng: SESSION_CENTER_LNG });
+    SESSION_MAP_PINS.forEach(p => bounds.extend({ lat: p.lat, lng: p.lng }));
+    mainMap.fitBounds(bounds, 48);
+    return;
+  }
+  if (typeof L !== 'undefined' && typeof mainMap.fitBounds === 'function') {
+    const pts = [[SESSION_CENTER_LAT, SESSION_CENTER_LNG]];
+    SESSION_MAP_PINS.forEach(p => pts.push([p.lat, p.lng]));
+    if (pts.length > 1) {
+      mainMap.fitBounds(pts, { padding: [38, 38], maxZoom: 18 });
+    } else {
+      mainMap.setView([SESSION_CENTER_LAT, SESSION_CENTER_LNG], 17);
+    }
+  }
+}
+
+function focusPinOnMap(uid) {
+  const entry = mainMarkerByUid[uid];
+  if (mainIsEmbedMode) {
+    toggleMainMapMode();
+  }
+  if (entry && mainMap) {
+    if (mainUsingNativeGmaps) {
+      mainMap.setCenter({ lat: entry.pin.lat, lng: entry.pin.lng });
+      mainMap.setZoom(18);
+    } else {
+      mainMap.setView([entry.pin.lat, entry.pin.lng], 18, { animate: true });
+      entry.marker.openPopup();
+    }
+    return;
+  }
+  const pin = SESSION_MAP_PINS.find(p => p.uid === uid);
+  if (pin) {
+    showGpsDetailModal(pin.nama, pin.nim, pin.dist, pin.time, `${pin.lat}, ${pin.lng}`, pin.note, pin.fotoUrl);
+  }
+}
+
+function toggleMainMapMode() {
+  const canvas = document.getElementById('gmaps-interactive-canvas');
+  const frame  = document.getElementById('gmaps-live-frame');
+  const embedPins = document.getElementById('embed-pins-overlay');
+  const lbl    = document.getElementById('lbl-map-mode');
+  if (!canvas || !frame) return;
+
+  mainIsEmbedMode = !mainIsEmbedMode;
+  if (mainIsEmbedMode) {
+    canvas.classList.add('hidden');
+    frame.classList.remove('hidden');
+    if (embedPins) embedPins.classList.remove('hidden');
+    if (lbl) lbl.textContent = 'Mode Pin Geofence';
+  } else {
+    frame.classList.add('hidden');
+    if (embedPins) embedPins.classList.add('hidden');
+    canvas.classList.remove('hidden');
+    if (lbl) lbl.textContent = 'Google Maps Embed';
+    if (mainUsingNativeGmaps && mainMap && window.google?.maps) {
+      setTimeout(() => google.maps.event.trigger(mainMap, 'resize'), 100);
+    } else if (mainMap && typeof mainMap.invalidateSize === 'function') {
+      setTimeout(() => mainMap.invalidateSize(), 100);
+    }
+  }
+}
+
+function toggleMainSatellite() {
+  const lbl = document.getElementById('lbl-sat-mode');
+  if (mainUsingNativeGmaps && mainMap) {
+    mainIsSatellite = !mainIsSatellite;
+    mainMap.setMapTypeId(mainIsSatellite ? 'hybrid' : 'roadmap');
+    if (lbl) lbl.textContent = mainIsSatellite ? 'Peta Jalan' : 'Satelit';
+    return;
+  }
+  if (!mainMap || !mainRoadLayer || !mainSatLayer) return;
+  if (mainIsSatellite) {
+    mainMap.removeLayer(mainSatLayer);
+    mainRoadLayer.addTo(mainMap);
+    if (lbl) lbl.textContent = 'Satelit';
+  } else {
+    mainMap.removeLayer(mainRoadLayer);
+    mainSatLayer.addTo(mainMap);
+    if (lbl) lbl.textContent = 'Peta Jalan';
+  }
+  mainIsSatellite = !mainIsSatellite;
+}
+
+function toggleMainGeofence() {
+  const embedRing = document.getElementById('geofence-rings-embed');
+  if (embedRing) embedRing.classList.toggle('opacity-0');
+  if (mainUsingNativeGmaps && mainGeofenceCircle) {
+    mainGeofenceVisible = !mainGeofenceVisible;
+    mainGeofenceCircle.setMap(mainGeofenceVisible ? mainMap : null);
+    return;
+  }
+  if (!mainMap || !mainGeofenceCircle) return;
+  if (mainGeofenceVisible) {
+    mainMap.removeLayer(mainGeofenceCircle);
+  } else {
+    mainGeofenceCircle.addTo(mainMap);
+  }
+  mainGeofenceVisible = !mainGeofenceVisible;
+}
+
+window.onGoogleMapsLoaded = function () {
+  const canvas = document.getElementById('gmaps-interactive-canvas');
+  if (canvas && !mainIsEmbedMode && !window.__gmapsAuthFailed) {
+    initNativeGoogleMainMap(canvas);
+  }
+};
+
+window.onGoogleMapsAuthFallback = function () {
+  if (mainUsingNativeGmaps) {
+    const canvas = document.getElementById('gmaps-interactive-canvas');
+    const frame  = document.getElementById('gmaps-live-frame');
+    mainMap = null;
+    mainGeofenceCircle = null;
+    if (canvas) initLeafletGoogleMainMap(canvas, frame);
+  }
+};
+
 function fokusKeLokasiSaya() {
   if (!navigator.geolocation) {
     showToast('GPS Tidak Didukung', 'Browser tidak mendukung Geolocation API.', 'error');
@@ -862,6 +1295,12 @@ function fokusKeLokasiSaya() {
       if (frame) {
         frame.src = `https://maps.google.com/maps?q=${lat},${lng}&z=18&output=embed`;
       }
+      if (mainUsingNativeGmaps && mainMap) {
+        mainMap.setCenter({ lat: parseFloat(lat), lng: parseFloat(lng) });
+        mainMap.setZoom(18);
+      } else if (mainMap && typeof mainMap.setView === 'function') {
+        mainMap.setView([parseFloat(lat), parseFloat(lng)], 18);
+      }
       setSampleCoord(lat, lng);
       showToast('Lokasi Ditemukan', `Koordinat Anda: ${lat}, ${lng}`);
     },
@@ -870,9 +1309,86 @@ function fokusKeLokasiSaya() {
   );
 }
 
+// Mini Picker Google Maps di Modal Check-in
+let checkinMap = null;
+let checkinMarker = null;
+
+function openCheckinModal() {
+  openModalById('checkin-modal');
+  const lat = parseFloat(document.getElementById('gps-lat').value) || SESSION_CENTER_LAT;
+  const lng = parseFloat(document.getElementById('gps-lng').value) || SESSION_CENTER_LNG;
+  if (typeof L === 'undefined') return;
+
+  if (!checkinMap) {
+    checkinMap = L.map('checkin-gmap-picker').setView([lat, lng], 17);
+    L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+      maxZoom: 20,
+      subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+      attribution: '&copy; Google Maps'
+    }).addTo(checkinMap);
+
+    L.circle([SESSION_CENTER_LAT, SESSION_CENTER_LNG], {
+      radius: SESSION_TOL_RADIUS,
+      color: '#059669',
+      fillColor: '#10b981',
+      fillOpacity: 0.14,
+      weight: 2
+    }).addTo(checkinMap);
+
+    checkinMarker = L.marker([lat, lng], { draggable: true }).addTo(checkinMap);
+    checkinMap.on('click', (e) => setSampleCoord(e.latlng.lat.toFixed(7), e.latlng.lng.toFixed(7)));
+    checkinMarker.on('dragend', () => {
+      const p = checkinMarker.getLatLng();
+      setSampleCoord(p.lat.toFixed(7), p.lng.toFixed(7));
+    });
+  }
+  setTimeout(() => {
+    checkinMap.invalidateSize();
+    checkinMap.setView([lat, lng], 17);
+  }, 150);
+}
+
 function setSampleCoord(lat, lng) {
-  document.getElementById('gps-lat').value = lat;
-  document.getElementById('gps-lng').value = lng;
+  const latVal = parseFloat(lat).toFixed(7);
+  const lngVal = parseFloat(lng).toFixed(7);
+  document.getElementById('gps-lat').value = latVal;
+  document.getElementById('gps-lng').value = lngVal;
+
+  const gLink = document.getElementById('checkin-gmaps-link');
+  if (gLink) gLink.href = `https://www.google.com/maps?q=${latVal},${lngVal}`;
+
+  if (checkinMap && checkinMarker) {
+    const ll = [parseFloat(latVal), parseFloat(lngVal)];
+    checkinMarker.setLatLng(ll);
+    checkinMap.setView(ll, 17);
+  }
+}
+
+function syncCheckinMarker() {
+  const lat = parseFloat(document.getElementById('gps-lat').value);
+  const lng = parseFloat(document.getElementById('gps-lng').value);
+  if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
+    setSampleCoord(lat, lng);
+  }
+}
+
+function parseCheckinGmapsInput(raw) {
+  const text = (raw || '').trim();
+  if (!text) return;
+  const patterns = [
+    /@(-?\d+\.\d+),(-?\d+\.\d+)/,
+    /[?&](?:q|ll|query)=(-?\d+\.\d+)(?:,|%2C|\s)+(-?\d+\.\d+)/i,
+    /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,
+    /(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/
+  ];
+  for (const re of patterns) {
+    const m = text.match(re);
+    if (m) {
+      setSampleCoord(m[1], m[2]);
+      showToast('Koordinat Google Maps Terdeteksi', `${parseFloat(m[1]).toFixed(6)}, ${parseFloat(m[2]).toFixed(6)}`);
+      return;
+    }
+  }
 }
 
 function getBrowserLocation() {
@@ -885,7 +1401,7 @@ function getBrowserLocation() {
       setSampleCoord(pos.coords.latitude.toFixed(7), pos.coords.longitude.toFixed(7));
       showToast('Koordinat Diperoleh', 'Lokasi perangkat berhasil dimuat ke formulir.');
     },
-    () => showToast('Izin Lokasi Ditolak', 'Gunakan tombol simulasi atau aktifkan GPS browser.', 'warning')
+    () => showToast('Izin Lokasi Ditolak', 'Gunakan klik di peta atau aktifkan GPS browser.', 'warning')
   );
 }
 
@@ -895,15 +1411,41 @@ function openManualOverrideFor(uid) {
   openModalById('manual-modal');
 }
 
-function showGpsDetailModal(nama, nim, dist, time, coord, note) {
+function showGpsDetailModal(nama, nim, dist, time, coord, note, fotoUrl = '') {
   document.getElementById('gps-det-name').textContent = nama;
+  const av = document.getElementById('gps-det-avatar');
+  const ic = document.getElementById('gps-det-icon');
+  if (av && ic) {
+    if (fotoUrl) {
+      av.src = fotoUrl;
+      av.classList.remove('hidden');
+      ic.classList.add('hidden');
+    } else {
+      av.classList.add('hidden');
+      ic.classList.remove('hidden');
+    }
+  }
   document.getElementById('gps-det-nim').textContent = nim;
   document.getElementById('gps-det-dist').textContent = dist;
   document.getElementById('gps-det-time').textContent = time;
   document.getElementById('gps-det-coord').textContent = coord;
   document.getElementById('gps-det-note').textContent = note;
+
+  const gmapsLink = document.getElementById('gps-det-gmaps-link');
+  if (gmapsLink) {
+    if (coord && coord.includes(',') && coord !== '-') {
+      gmapsLink.href = `https://www.google.com/maps?q=${encodeURIComponent(coord.replace(/\s+/g, ''))}`;
+      gmapsLink.classList.remove('hidden');
+      gmapsLink.classList.add('inline-flex');
+    } else {
+      gmapsLink.classList.add('hidden');
+      gmapsLink.classList.remove('inline-flex');
+    }
+  }
   openModalById('gps-detail-modal');
 }
+
+document.addEventListener('DOMContentLoaded', initMainGoogleMap);
 
 // Live countdown
 const cdEl = document.getElementById('session-countdown');

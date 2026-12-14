@@ -43,9 +43,9 @@ if ($pdoHeader instanceof PDO) {
           <span>Sinkronisasi Bot</span>
         </button>
       </form>
-      <a href="export_csv.php" class="h-9 px-space-md bg-primary hover:bg-primary/90 text-on-primary rounded-lg font-body-md-medium text-body-md flex items-center gap-space-xs transition-colors shadow-sm">
-        <span class="material-symbols-outlined text-[18px]">file_download</span>
-        <span>Ekspor Cepat</span>
+      <a href="export_pdf.php" class="h-9 px-space-md bg-primary hover:bg-primary/90 text-on-primary rounded-lg font-body-md-medium text-body-md flex items-center gap-space-xs transition-colors shadow-sm">
+        <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+        <span>Ekspor Cepat (PDF)</span>
       </a>
     </div>
     <div class="hidden sm:block h-6 w-px bg-surface-variant mx-space-xs"></div>

@@ -43,8 +43,8 @@ $sopDocs = $pdo->query('SELECT * FROM knowledge_sop ORDER BY updated_at DESC')->
 $sessions = $pdo->query("SELECT id_sesi, kode_sesi, judul_sesi, tanggal FROM sesi_latihan ORDER BY tanggal DESC")->fetchAll();
 $members = $pdo->query("SELECT telegram_user_id, nama_lengkap, nim FROM anggota WHERE role != 'Pelatih' ORDER BY nama_lengkap ASC")->fetchAll();
 
-// Contoh jawaban awal dari engine RAG nyata
-$initialRag = query_sop_rag($pdo, 'Berapa persen minimal kehadiran buat ikut turnamen?');
+// Contoh jawaban awal dari engine RAG nyata (tanpa panggilan HTTP lambat saat load awal)
+$initialRag = query_sop_rag($pdo, 'Berapa persen minimal kehadiran buat ikut turnamen?', false);
 
 $pageTitle = 'Verifikasi Izin & SOP Knowledge RAG';
 $activeMenu = 'verifikasi-izin-sop-rag';
@@ -273,7 +273,9 @@ include __DIR__ . '/includes/header.php';
             <span class="font-metric-mono text-[10px] text-primary">@FutsalMate_STMM_Bot • knowledge_base/</span>
           </div>
         </div>
-        <span class="font-label-caps text-[10px] bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded font-bold">RAG LIVE</span>
+        <span class="font-label-caps text-[10px] bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded font-bold">
+          <?= (defined('GEMINI_API_KEY') && GEMINI_API_KEY !== '') ? 'RAG + GEMINI AI' : 'RAG LIVE' ?>
+        </span>
       </div>
 
       <!-- Chat History Stream -->

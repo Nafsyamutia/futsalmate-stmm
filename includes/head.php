@@ -113,5 +113,29 @@ $pageTitle = $pageTitle ?? 'FutsalMate STMM — Admin Console';
     };
   </script>
   <link rel="stylesheet" href="assets/css/app.css?v=<?= time() ?>" />
+<?php if (!empty($useInteractiveMap)): ?>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<?php if (defined('GOOGLE_MAPS_API_KEY') && GOOGLE_MAPS_API_KEY !== '' && defined('GOOGLE_MAPS_JS_ENABLED') && GOOGLE_MAPS_JS_ENABLED): ?>
+  <script>
+    window.FUTSAL_GMAPS_API_KEY = <?= json_encode(GOOGLE_MAPS_API_KEY) ?>;
+    window.__gmapsAuthFailed = false;
+    window.__gmapsApiReady = false;
+    window.gm_authFailure = function () {
+      window.__gmapsAuthFailed = true;
+      if (typeof window.onGoogleMapsAuthFallback === 'function') {
+        window.onGoogleMapsAuthFallback();
+      }
+    };
+    window.onGoogleMapsApiReady = function () {
+      window.__gmapsApiReady = true;
+      if (!window.__gmapsAuthFailed && typeof window.onGoogleMapsLoaded === 'function') {
+        window.onGoogleMapsLoaded();
+      }
+    };
+  </script>
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=<?= urlencode(GOOGLE_MAPS_API_KEY) ?>&libraries=places&callback=onGoogleMapsApiReady"></script>
+<?php endif; ?>
+<?php endif; ?>
 </head>
 <body class="bg-surface font-body-md text-on-surface antialiased">

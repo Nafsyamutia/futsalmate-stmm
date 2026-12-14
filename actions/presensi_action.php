@@ -277,6 +277,23 @@ switch ($action) {
         set_flash('success', 'Validasi Darurat Tersimpan', 'Status presensi berhasil diperbarui melalui mekanisme /absenmanual.');
         redirect($redirectTo);
 
+    case 'confirm_checkin':
+        require_admin_or_coach('../index.php');
+        $idPresensi = trim($_POST['id_presensi'] ?? '');
+        if ($idPresensi === '') {
+            set_flash('error', 'Data Tidak Valid', 'ID presensi tidak ditemukan.');
+            redirect($redirectTo);
+        }
+        $stmt = $pdo->prepare(
+            'UPDATE presensi
+             SET verified_by = :vby,
+                 catatan_admin = COALESCE(NULLIF(catatan_admin, ""), "Dikonfirmasi hadir via Google Maps Geofence")
+             WHERE id_presensi = :id'
+        );
+        $stmt->execute(['vby' => $user['id_user'], 'id' => $idPresensi]);
+        set_flash('success', 'Check-in Dikonfirmasi', 'Kehadiran anggota pada sesi latihan telah terverifikasi.');
+        redirect($redirectTo);
+
     case 'edit_presensi':
         require_admin_or_coach('../rekap_presensi.php');
         $idPresensi = trim($_POST['id_presensi'] ?? '');
@@ -311,9 +328,14 @@ switch ($action) {
         $jamSelesai = trim($_POST['jam_selesai'] ?? '21:00');
         $tenggat = trim($_POST['tenggat_absen'] ?? '18:45');
         $lapangan = trim($_POST['nama_lapangan'] ?? GOR_NAME);
+        if ($lapangan === '') {
+            $lapangan = GOR_NAME;
+        }
         $pelatih = trim($_POST['pelatih_nama'] ?? 'Coach Joko Susilo');
-        $lat = (float)($_POST['latitude'] ?? GOR_LAT);
-        $lng = (float)($_POST['longitude'] ?? GOR_LNG);
+        $latRaw = filter_var($_POST['latitude'] ?? null, FILTER_VALIDATE_FLOAT);
+        $lngRaw = filter_var($_POST['longitude'] ?? null, FILTER_VALIDATE_FLOAT);
+        $lat = ($latRaw !== false && $latRaw >= -90 && $latRaw <= 90) ? (float)$latRaw : (float)GOR_LAT;
+        $lng = ($lngRaw !== false && $lngRaw >= -180 && $lngRaw <= 180) ? (float)$lngRaw : (float)GOR_LNG;
         $radius = max(20, (int)($_POST['radius_toleransi_meter'] ?? GOR_RADIUS_DEFAULT));
         $statusSesi = $_POST['status_sesi'] ?? 'Terjadwal';
 

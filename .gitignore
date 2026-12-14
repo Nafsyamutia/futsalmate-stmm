@@ -1,0 +1,8 @@
+.env
+.env.local
+uploads/bukti_izin/*
+!uploads/bukti_izin/.gitkeep
+uploads/csv_siakad/*
+!uploads/csv_siakad/.gitkeep
+uploads/profil/*
+!uploads/profil/.gitkeep
