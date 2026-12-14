@@ -18,7 +18,7 @@ if ($action === 'ask_rag') {
         exit;
     }
 
-    $result = query_sop_rag($pdo, $question);
+    $result = query_sop_rag($pdo, $question, true, (int)($user['id_user'] ?? 0));
 
     $logStmt = $pdo->prepare(
         'INSERT INTO bot_logs (command_name, pesan_output, executed_by)

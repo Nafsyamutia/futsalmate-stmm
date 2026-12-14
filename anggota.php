@@ -253,20 +253,13 @@ include __DIR__ . '/includes/header.php';
                   'Anggota_Umum'   => ['avatar' => 'bg-indigo-600', 'badge' => 'bg-indigo-600 border border-indigo-400'],
               ];
               $rs = $roleStyles[$ag['role']] ?? $roleStyles['Anggota_Umum'];
-              $fotoUrl = '';
-              if (!empty($ag['foto_profil']) && is_file(__DIR__ . '/uploads/profil/' . basename((string)$ag['foto_profil']))) {
-                  $fotoUrl = 'uploads/profil/' . basename((string)$ag['foto_profil']);
-              }
+              $fotoUrl = member_avatar_url((string)$ag['nama_lengkap'], $ag['foto_profil'] ?? null, $ag['telegram_user_id']);
           ?>
           <tr class="hover:bg-[#11294d] transition-colors">
             <td class="py-3 px-space-lg">
               <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-full <?= $rs['avatar'] ?> ring-2 ring-sky-400/50 !text-white font-bold flex items-center justify-center text-[11px] shrink-0 shadow-sm overflow-hidden">
-                  <?php if ($fotoUrl !== ''): ?>
-                    <img src="<?= e($fotoUrl) ?>" alt="<?= e($ag['nama_lengkap']) ?>" class="w-full h-full object-cover" />
-                  <?php else: ?>
-                    <?= e(initials($ag['nama_lengkap'])) ?>
-                  <?php endif; ?>
+                  <img src="<?= e($fotoUrl) ?>" alt="<?= e($ag['nama_lengkap']) ?>" class="w-full h-full object-cover" />
                 </div>
                 <div>
                   <div class="font-bold !text-white">

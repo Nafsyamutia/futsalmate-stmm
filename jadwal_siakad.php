@@ -59,6 +59,10 @@ include __DIR__ . '/includes/header.php';
     </div>
 
     <div class="flex flex-wrap items-center gap-space-sm">
+      <a href="ai_hub.php?tab=recommend_content" class="h-10 px-space-md bg-blue-600 hover:bg-blue-500 text-white font-body-md-medium text-xs md:text-sm rounded-lg flex items-center gap-space-xs transition-all shadow-sm">
+        <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+        <span>Rekomendasi AI</span>
+      </a>
       <a href="export_csv.php?type=siakad_template" class="h-10 px-space-md bg-surface-container hover:bg-surface-container-high text-on-surface font-body-md-medium text-xs md:text-sm rounded-lg flex items-center gap-space-xs transition-all">
         <span class="material-symbols-outlined text-[18px]">download</span>
         <span>Template CSV</span>

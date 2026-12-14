@@ -97,6 +97,10 @@ include __DIR__ . '/includes/header.php';
       <span>Konfigurasi Berita Acara</span>
     </button>
     <?php endif; ?>
+    <a href="ai_hub.php?tab=analysis" class="h-10 px-space-md bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-body-md-medium text-xs md:text-sm flex items-center gap-space-xs transition-all shadow-sm">
+      <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+      <span>Analisis AI Skuad</span>
+    </a>
     <a href="export_csv.php" class="h-10 px-space-md bg-secondary text-on-secondary hover:bg-on-secondary-fixed-variant rounded-lg font-body-md-medium text-xs md:text-sm flex items-center gap-space-xs transition-all shadow-sm">
       <span class="material-symbols-outlined text-[18px]">sync_alt</span>
       <span>Ekspor CSV / Google Sheets</span>

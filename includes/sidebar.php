@@ -35,6 +35,12 @@ $navItems = [
         'icon'  => 'groups',
         'label' => 'Anggota & Sesi Latihan',
     ],
+    [
+        'key'   => 'ai-command-center',
+        'href'  => 'ai_hub.php',
+        'icon'  => 'auto_awesome',
+        'label' => 'AI Command Center',
+    ],
 ];
 
 $roleLabelMap = [

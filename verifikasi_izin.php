@@ -273,9 +273,12 @@ include __DIR__ . '/includes/header.php';
             <span class="font-metric-mono text-[10px] text-primary">@FutsalMate_STMM_Bot • knowledge_base/</span>
           </div>
         </div>
-        <span class="font-label-caps text-[10px] bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded font-bold">
-          <?= (defined('GEMINI_API_KEY') && GEMINI_API_KEY !== '') ? 'RAG + GEMINI AI' : 'RAG LIVE' ?>
-        </span>
+        <div class="flex items-center gap-1.5">
+          <span class="font-label-caps text-[10px] bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded font-bold">
+            <?= (function_exists('gemini_is_configured') && gemini_is_configured()) ? 'RAG + GEMINI AI' : 'RAG LIVE' ?>
+          </span>
+          <a href="ai_hub.php?tab=assistant" class="font-label-caps text-[10px] bg-blue-600 text-white px-2 py-0.5 rounded font-bold hover:bg-blue-500">AI Hub ↗</a>
+        </div>
       </div>
 
       <!-- Chat History Stream -->
